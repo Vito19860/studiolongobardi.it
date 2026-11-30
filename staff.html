@@ -57,6 +57,14 @@ label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 .r-det b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E6B85;margin-bottom:2px}
 .s-nuova{background:#FBF1DF;color:#9A6F1E}.s-in_lavorazione{background:#E9EEF6;color:#0F2C5C}.s-chiusa{background:#E3F3EA;color:#2E7D55}
 .tab-mini{font-size:11px;padding:8px 12px;min-height:36px}
+.riep{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:18px}
+.riep .card{padding:16px 18px}
+.riep h4{margin:0 0 10px;font:800 11px Montserrat,Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9A6F1E}
+.riep .tot{font:800 38px Montserrat,Inter,sans-serif;color:#0F2C5C;line-height:1}
+.barra{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;color:#3A4762;margin-top:7px}
+.barra i{grid-column:1/-1;display:block;height:6px;background:#EEF2F8;border-radius:3px;overflow:hidden}
+.barra i em{display:block;height:100%;background:#D4A24C}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:#EEF2F8;color:#0F2C5C;margin:2px 4px 2px 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -110,7 +118,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
     <button class="btn line" id="esporta">Scarica Excel</button>
   </div>
   <p style="color:#5E6B85;max-width:760px;margin:12px 0 0">Dati personali dei clienti: visibili solo a direzione, marketing e segreteria. Puoi cambiare lo stato e aggiungere una nota interna; i dati lasciati dal cliente non si modificano.</p>
-  <div class="tabs" id="r-tabs"><button class="tab on" data-r="richieste">Contatti e check-up</button><button class="tab" data-r="libro">Libro scaricato</button><button class="tab" data-r="iscritti">Iscritti</button></div>
+  <div class="tabs" id="r-tabs"><button class="tab on" data-r="richieste">Contatti e check-up</button><button class="tab" data-r="libro">Libro scaricato</button><button class="tab" data-r="iscritti">Iscritti</button><button class="tab" data-r="percorsi">Percorsi formativi</button></div>
   <div class="filtri"><select id="f-stato"><option value="">Tutti gli stati</option><option value="nuova">Nuove</option><option value="in_lavorazione">In lavorazione</option><option value="chiusa">Chiuse</option></select><input id="f-cerca" type="search" placeholder="Cerca nome, email, azienda…"><span id="r-conta" class="ok"></span></div>
   <div class="lista" id="r-lista"></div>
   <p style="height:60px"></p>
@@ -332,19 +340,19 @@ function contaNuove(){
   .then(function(r){var n=+((r.headers.get('content-range')||'').split('/')[1]||0);$('#nuove').textContent=n;$('#nuove').hidden=!n}).catch(function(){});
 }
 function apriRichieste(){vista('v-richieste');navOn('richieste');carica()}
-[].forEach.call(document.querySelectorAll('#r-tabs .tab'),function(b){b.onclick=function(){RT=b.dataset.r;[].forEach.call(document.querySelectorAll('#r-tabs .tab'),function(x){x.classList.toggle('on',x===b)});$('#f-stato').hidden=RT!=='richieste';APERTA=null;carica()}});
+[].forEach.call(document.querySelectorAll('#r-tabs .tab'),function(b){b.onclick=function(){RT=b.dataset.r;[].forEach.call(document.querySelectorAll('#r-tabs .tab'),function(x){x.classList.toggle('on',x===b)});$('#f-stato').hidden=RT!=='richieste'&&RT!=='percorsi';APERTA=null;carica()}});
 $('#f-stato').onchange=mostra;$('#f-cerca').oninput=mostra;
 function carica(){
   $('#r-lista').innerHTML='<p class="ok">Caricamento…</p>';
-  api(({richieste:'richieste',libro:'richieste_libro',iscritti:'iscritti'})[RT]+'?select=*&order='+(RT==='iscritti'?'creato_il':'creata_il')+'.desc&limit=1000').then(function(r){RD=r||[];mostra();contaNuove()}).catch(function(e){$('#r-lista').textContent=e.message});
+  api(({richieste:'richieste',libro:'richieste_libro',iscritti:'iscritti',percorsi:'interessi_percorsi'})[RT]+'?select=*&order='+(RT==='iscritti'?'creato_il':'creata_il')+'.desc&limit=2000').then(function(r){RD=r||[];mostra();contaNuove()}).catch(function(e){$('#r-lista').innerHTML=RT==='percorsi'&&/interessi_percorsi/.test(e.message)?'<p style="color:#A33A35">La tabella dei percorsi formativi non c\'è ancora: esegui una volta il file <b>supabase/percorsi.sql</b> nel SQL Editor di Supabase.</p>':esc(e.message)});
 }
 function dt(d){var t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+t.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
 function filtrati(){
   var st=$('#f-stato').value,q=$('#f-cerca').value.trim().toLowerCase();
   return RD.filter(function(x){
-    if(RT==='richieste'&&st&&x.stato!==st)return false;
+    if((RT==='richieste'||RT==='percorsi')&&st&&x.stato!==st)return false;
     if(!q)return true;
-    return [x.nome,x.email,x.telefono,x.azienda,x.messaggio,x.lista].join(' ').toLowerCase().indexOf(q)>=0;
+    return [x.nome,x.email,x.telefono,x.azienda,x.messaggio,x.lista,x.settore,x.criticita,x.origine,x.qualifica].join(' ').toLowerCase().indexOf(q)>=0;
   });
 }
 function tel(n){return String(n||'').replace(/[^\d+]/g,'')}
@@ -352,6 +360,7 @@ function mostra(){
   var L=filtrati();$('#r-conta').textContent=L.length+(L.length===1?' risultato':' risultati');
   if(!L.length){$('#r-lista').innerHTML='<p style="color:#5E6B85">Nessuna richiesta qui.</p>';return}
   var dir=ME.ruolo==='direzione';
+  if(RT==='percorsi'){mostraPercorsi(L,dir);return}
   if(RT==='richieste'){
     $('#r-lista').innerHTML=L.map(function(x){
       var d=x.dati||{},ap=APERTA===x.id;
@@ -389,6 +398,53 @@ function mostra(){
     [].forEach.call(document.querySelectorAll('[data-del]'),function(b){b.onclick=function(){elimina(RT==='libro'?'richieste_libro':'iscritti',+b.dataset.del)}});
   }
 }
+var PN={fisco:'Fisco, holding e pianificazione',lavoro:'Lavoro, persone e leadership',finanza:'Finanza e controllo di gestione',strategia:'Strategia, negoziazione e crescita'};
+function conta(L,f){var c={};L.forEach(function(x){var v=f(x);(Array.isArray(v)?v:[v]).forEach(function(k){if(k==null||k==='')return;c[k]=(c[k]||0)+1})});return c}
+function blocco(tit,c,tot,nomi){var k=Object.keys(c).sort(function(a,b){return c[b]-c[a]});
+  return '<div class="card"><h4>'+tit+'</h4>'+(k.length?k.map(function(x){var n=c[x],p=tot?Math.round(n*100/tot):0;return '<div class="barra"><span>'+esc(nomi&&nomi[x]||x)+'</span><span><b>'+n+'</b> · '+p+'%</span><i><em style="width:'+p+'%"></em></i></div>'}).join(''):'<span class="ok">Nessun dato</span>')+'</div>'}
+function mostraPercorsi(L,dir){
+  var tot=L.length,cl=L.filter(function(x){return x.gia_cliente===true}).length,el=L.filter(function(x){return x.lista_elevate}).length;
+  var h='<div class="riep">'
+   +'<div class="card"><h4>Risposte</h4><div class="tot">'+tot+'</div><div class="ok" style="margin-top:8px">'+cl+' già clienti · '+el+' in lista Elevate</div></div>'
+   +blocco('Interessati per percorso',conta(L,function(x){return x.percorsi}),tot,PN)
+   +blocco('Percorso più urgente',conta(L,function(x){return x.urgente}),tot,PN)
+   +blocco('Formula',conta(L,function(x){return x.formula}),tot)
+   +blocco('Fascia oraria',conta(L,function(x){return x.fasce}),tot)
+   +blocco('Partecipanti',conta(L,function(x){return x.partecipanti}),tot)
+   +blocco('Disponibilità',conta(L,function(x){return x.disponibilita}),tot)
+   +blocco('Fondo interprofessionale',conta(L,function(x){return x.fondo}),tot)
+   +blocco('Provenienza (utm_source)',conta(L,function(x){return x.origine||'diretto'}),tot)
+   +'</div>';
+  h+=L.map(function(x){var ap=APERTA===x.id;
+    return '<div class="card" data-id="'+x.id+'" style="margin-bottom:10px"><div class="riga" data-apri="'+x.id+'"><span class="stato s-'+esc(x.stato)+'">'+(SN[x.stato]||x.stato)+'</span>'
+     +'<span style="flex:1 1 300px;display:flex;flex-direction:column;gap:3px"><b>'+esc(x.nome)+' · '+esc(x.azienda)+'</b><span class="ok">'+(x.percorsi||[]).map(function(k){return '<span class="chip">'+esc(PN[k]||k)+'</span>'}).join('')+(x.urgente?' · urgente: <strong style="color:#9A6F1E">'+esc(PN[x.urgente]||x.urgente)+'</strong>':'')+(x.fondo==='Sì'?' · <strong style="color:#2E7D55">fondo interprofessionale</strong>':'')+' · '+dt(x.creata_il)+'</span></span>'
+     +'<span class="ok">'+[x.email,x.telefono].filter(Boolean).map(esc).join(' · ')+'</span></div>'
+     +(ap?'<div class="r-det">'
+       +'<div><b>Contatti</b><a href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a><br><a href="tel:'+esc(tel(x.telefono))+'">'+esc(x.telefono)+'</a> · <a href="https://wa.me/'+esc(tel(x.telefono).replace(/^\+/,'').replace(/^(?!39)(3\d{8,9})$/,'39$1'))+'" target="_blank" rel="noopener">WhatsApp</a></div>'
+       +'<div><b>Azienda</b>'+esc(x.azienda)+(x.settore?' · '+esc(x.settore):'')+(x.qualifica?'<br>'+esc(x.qualifica):'')+'<br>Già cliente: '+(x.gia_cliente===true?'sì':x.gia_cliente===false?'no':'—')+'</div>'
+       +'<div><b>Organizzazione</b>'+[x.partecipanti,x.formula,(x.fasce||[]).join(', '),x.disponibilita].filter(Boolean).map(esc).join('<br>')+'</div>'
+       +'<div><b>Fondo interprofessionale</b>'+esc(x.fondo||'—')+'</div>'
+       +(x.criticita?'<div style="grid-column:1/-1"><b>Tema / criticità</b>'+esc(x.criticita).replace(/\n/g,'<br>')+'</div>':'')
+       +'<div><b>Consensi</b>Privacy sì · Promozioni '+(x.consenso_marketing?'sì':'no')+' · Lista Elevate '+(x.lista_elevate?'sì':'no')+'</div>'
+       +'<div><b>Provenienza</b>'+(x.utm?Object.keys(x.utm).map(function(k){return esc(k)+': '+esc(x.utm[k])}).join('<br>'):'diretto')+'</div>'
+       +(x.gestita_da?'<div><b>Ultima modifica</b>'+esc(x.gestita_da)+' · '+dt(x.aggiornata_il)+'</div>':'')
+       +'<label style="grid-column:1/-1">Stato<select data-stato style="max-width:260px"><option value="nuova">Nuova</option><option value="in_lavorazione">In lavorazione</option><option value="chiusa">Chiusa</option></select></label>'
+       +'<label style="grid-column:1/-1">Nota interna<textarea data-nota style="min-height:80px">'+esc(x.nota||'')+'</textarea></label>'
+       +'<div class="azioni" style="grid-column:1/-1"><button class="btn blue" data-salva>Salva</button>'+(dir?'<button class="btn red" data-elimina>Elimina</button>':'')+'<span class="msg" data-m></span></div>'
+       +'</div>':'')+'</div>';
+  }).join('');
+  $('#r-lista').innerHTML=h;
+  var aperta=document.querySelector('#r-lista .card[data-id="'+APERTA+'"]');
+  if(aperta){var x=RD.filter(function(r){return r.id===APERTA})[0];aperta.querySelector('[data-stato]').value=x.stato;
+    aperta.querySelector('[data-salva]').onclick=function(){
+      var m=aperta.querySelector('[data-m]');m.textContent='Salvataggio…';
+      api('interessi_percorsi?id=eq.'+x.id,{method:'PATCH',body:{stato:aperta.querySelector('[data-stato]').value,nota:aperta.querySelector('[data-nota]').value||null},prefer:'return=representation'})
+      .then(function(r){if(r&&r[0]){RD=RD.map(function(o){return o.id===x.id?r[0]:o});mostra()}else{m.textContent='Non salvato: il database non ha dato il permesso (codice R0).'}}).catch(function(e){m.textContent='Non salvato: '+e.message});
+    };
+    var el=aperta.querySelector('[data-elimina]');if(el)el.onclick=function(){elimina('interessi_percorsi',x.id)};
+  }
+  [].forEach.call(document.querySelectorAll('[data-apri]'),function(d){d.onclick=function(){var id=+d.dataset.apri;APERTA=APERTA===id?null:id;mostra()}});
+}
 function elimina(tab,id){
   if(!confirm('Eliminare definitivamente questi dati? (es. su richiesta della persona)'))return;
   api(tab+'?id=eq.'+id,{method:'DELETE',prefer:'return=representation'}).then(function(r){if(!r||!r.length){alert('Non eliminato: il database non ha dato il permesso (codice R0).');return}APERTA=null;carica()}).catch(function(e){alert('Non eliminato: '+e.message)});
@@ -397,6 +453,7 @@ $('#esporta').onclick=function(){
   var L=filtrati(),C;
   if(RT==='richieste')C=[['Data','Tipo','Stato','Nome','Azienda','Email','Telefono','Area','Forma','Fatturato','Dipendenti','Urgenza','Messaggio','Risparmio simulato','Forma più leggera','Punteggio test','Pilastro debole','Consenso aggiornamenti','Nota interna','Gestita da'],L.map(function(x){var d=x.dati||{};return[dt(x.creata_il),x.tipo,SN[x.stato]||x.stato,x.nome,x.azienda,x.email,x.telefono,x.area,d.forma,d.fatturato,d.dipendenti,d.urgenza,x.messaggio,d.simulazione?d.simulazione.risparmio:'',d.simulazione?d.simulazione.forma:'',d.punteggio,d.pilastro_debole,x.consenso_marketing?'sì':'no',x.nota,x.gestita_da]})];
   else if(RT==='libro')C=[['Data','Nome','Email','Telefono','Consenso comunicazioni'],L.map(function(x){return[dt(x.creata_il),x.nome,x.email,x.telefono,x.consenso_marketing?'sì':'no']})];
+  else if(RT==='percorsi')C=[['Data','Stato','Nome','Azienda','Settore','Qualifica','Email','Telefono','Già cliente','Fisco, holding e pianificazione','Lavoro, persone e leadership','Finanza e controllo di gestione','Strategia, negoziazione e crescita','Più urgente','Partecipanti','Formula','Fascia oraria','Disponibilità','Fondo interprofessionale','Tema / criticità','Lista Elevate','Consenso promozioni','Provenienza','Campagna','Nota interna','Gestita da'],L.map(function(x){var p=x.percorsi||[],u=x.utm||{};return[dt(x.creata_il),SN[x.stato]||x.stato,x.nome,x.azienda,x.settore,x.qualifica,x.email,x.telefono,x.gia_cliente===true?'sì':x.gia_cliente===false?'no':'',p.indexOf('fisco')>=0?'sì':'',p.indexOf('lavoro')>=0?'sì':'',p.indexOf('finanza')>=0?'sì':'',p.indexOf('strategia')>=0?'sì':'',PN[x.urgente]||x.urgente,x.partecipanti,x.formula,(x.fasce||[]).join(', '),x.disponibilita,x.fondo,x.criticita,x.lista_elevate?'sì':'no',x.consenso_marketing?'sì':'no',u.source||'diretto',u.campaign,x.nota,x.gestita_da]})];
   else C=[['Data','Email','Azienda','Lista'],L.map(function(x){return[dt(x.creato_il),x.email,x.azienda,x.lista]})];
   var cell=function(v){v=v==null?'':String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
   var csv='﻿'+[C[0]].concat(C[1]).map(function(r){return r.map(cell).join(';')}).join('\r\n');
