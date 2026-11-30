@@ -4,11 +4,11 @@ import path from "node:path";
 import { config, db } from "./_lib.js";
 
 const SITO = "https://www.studiolongobardi.it";
-const PRIORITA = { "/": "1.0", "/pianificazione-fiscale-srl": "0.9", "/contatti": "0.8" };
+const PRIORITA = { "/": "1.0", "/pianificazione-fiscale-srl": "0.9", "/cruscotto-controllo-di-gestione": "0.8", "/contatti": "0.8" };
 
 export default async function handler(req, res) {
   const pagine = JSON.parse(await readFile(path.join(process.cwd(), "api", "_modelli", "pagine.json"), "utf8"));
-  pagine.splice(1, 0, "/pianificazione-fiscale-srl");
+  pagine.splice(1, 0, "/pianificazione-fiscale-srl", "/cruscotto-controllo-di-gestione");
   const righe = pagine.map((u) => `<url><loc>${SITO}${u}</loc><changefreq>monthly</changefreq><priority>${PRIORITA[u] || (u.startsWith("/servizi/") ? "0.8" : "0.6")}</priority></url>`);
   if (config().ok) {
     const r = await db("articoli?stato=eq.pubblicato&select=slug,pubblicato_il&order=pubblicato_il.desc&limit=500").catch(() => null);

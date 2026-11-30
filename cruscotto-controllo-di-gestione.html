@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruscotto di controllo di gestione gratuito · Studio Longobardi</title>
+<meta name="description" content="Il cruscotto gratuito dello Studio Longobardi: inserisci i numeri della tua impresa e scopri margine, punto di pareggio, flusso di cassa, tempi di incasso e mesi di autonomia, con un semaforo su ogni indicatore.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cruscotto di controllo di gestione gratuito · Studio Longobardi">
+<meta property="og:description" content="Margine, punto di pareggio, cassa e tempi di incasso della tua impresa in due minuti, con un semaforo su ogni indicatore.">
+<meta property="og:image" content="https://www.studiolongobardi.it/img/condivisione.jpg">
+<meta property="og:url" content="https://www.studiolongobardi.it/cruscotto-controllo-di-gestione">
+<link rel="canonical" href="https://www.studiolongobardi.it/cruscotto-controllo-di-gestione">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/cookie.js?v=1"></script>
+<style>
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff) format("woff");font-weight:500 800;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff) format("woff");font-weight:400 600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#3A4762;background:#F3F6FB;font-size:16px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+a{color:#9A6F1E}
+.mont,h1,h2,h3,h4{font-family:Montserrat,Inter,sans-serif}
+.btn{display:inline-block;padding:15px 26px;font:700 13px Montserrat,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:#D4A24C;color:#0A1F44}.btn-gold:hover{background:#E3B566;box-shadow:0 12px 26px rgba(212,162,76,.35)}
+.btn-blue{background:#0F2C5C;color:#fff}
+header{background:#0F2C5C}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
+header img{height:42px;display:block}
+header .tel{color:#fff;text-decoration:none;font-weight:600}
+.hero{background:linear-gradient(110deg,#0A1F44 0%,#0F2C5C 70%,#173A72 100%);color:#fff}
+.hero .wrap{padding-top:46px;padding-bottom:50px;display:flex;flex-direction:column;gap:16px}
+.kicker{font:800 12px Montserrat,Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#E9BE6E}
+h1{margin:0;font-weight:800;font-size:clamp(28px,3.6vw,44px);line-height:1.08;text-transform:uppercase;max-width:900px}
+.hero p{margin:0;font-size:18px;color:#D3DDEE;max-width:760px}
+.passi{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:#D3DDEE}
+.passi li{display:flex;gap:8px;align-items:center}.passi b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#D4A24C;color:#0A1F44;align-items:center;justify-content:center;font:800 12px Montserrat,Inter,sans-serif}
+
+.app{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start;padding-top:32px;padding-bottom:70px}
+@media(max-width:980px){.app{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #E2E8F1;padding:22px 22px 18px}
+.card+.card{margin-top:16px}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0F2C5C}
+.card .hint{margin:0 0 12px;font-size:13px;color:#5E6B85}
+.f{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #EEF2F7}
+.f:first-of-type{border-top:0}
+.f label{font-size:14px;font-weight:600;color:#0F2C5C}.f small{display:block;font-weight:400;font-size:12px;color:#7A869E}
+.f .in{position:relative;flex:0 0 150px}
+.f input{width:100%;font:inherit;font-size:16px;text-align:right;padding:9px 26px 9px 10px;border:1px solid #C9D3E3;border-radius:2px;color:#0F2C5C;background:#fff}
+.f input:focus{outline:2px solid #D4A24C;outline-offset:0;border-color:#D4A24C}
+.f .in:after{content:"€";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#7A869E;font-size:14px}
+.esempio{font-size:13px;color:#5E6B85;margin:12px 0 0}
+.esempio button{background:none;border:0;padding:0;color:#9A6F1E;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kpi{background:#0F2C5C;color:#fff;padding:20px 22px;border-top:3px solid #D4A24C}
+.kpi .l{font:800 11px Montserrat,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E9BE6E}
+.kpi .v{font:800 26px/1.15 Montserrat,Inter,sans-serif;margin:6px 0 2px;white-space:nowrap}
+.kpi .s{font-size:13px;color:#BFCBE0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:16px}
+.ind{background:#fff;border:1px solid #E2E8F1;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.ind .h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ind .n{font:700 14px Montserrat,Inter,sans-serif;color:#0F2C5C}
+.sem{display:inline-flex;align-items:center;gap:6px;font:800 11px Montserrat,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.sem:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.sem.g{color:#1E7A4C;background:#E5F4EC}.sem.y{color:#9A6A08;background:#FCF2DA}.sem.r{color:#B3261E;background:#FBE6E4}
+.ind .v{font:800 26px/1.1 Montserrat,Inter,sans-serif;color:#0F2C5C}
+.ind p{margin:0;font-size:14px;color:#5E6B85}
+.bar{height:8px;background:#EEF2F7;border-radius:4px;overflow:hidden;margin:4px 0 2px}.bar i{display:block;height:100%;border-radius:4px}
+
+.conto{background:#fff;border:1px solid #E2E8F1;padding:20px 22px;margin-top:16px}
+.conto h3,.pareggio h3{margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0F2C5C}
+.riga{display:grid;grid-template-columns:170px 1fr 110px;gap:12px;align-items:center;font-size:14px;padding:5px 0}
+.riga .t{height:22px;background:#EEF2F7;position:relative}.riga .t i{position:absolute;top:0;bottom:0;left:0}
+.riga b{text-align:right;color:#0F2C5C}
+@media(max-width:600px){.riga{grid-template-columns:110px 1fr 90px;font-size:13px}}
+.pareggio{background:#fff;border:1px solid #E2E8F1;padding:20px 22px;margin-top:16px}
+.pg{position:relative;height:34px;margin-bottom:40px!important;background:linear-gradient(90deg,#FBE6E4 0,#FBE6E4 var(--p),#E5F4EC var(--p));border-radius:3px;margin:28px 0 8px}
+.pg .m{position:absolute;top:-24px;transform:translateX(-50%);font:700 12px Montserrat,Inter,sans-serif;color:#0F2C5C;white-space:nowrap}
+.pg .m:after{content:"";position:absolute;left:50%;top:20px;width:2px;height:38px;background:currentColor}
+.pg .m.ric{color:#9A6F1E}
+.pg .m.sotto:after{top:-38px;height:36px}
+.pg-leg{display:flex;justify-content:space-between;font-size:12px;color:#7A869E}
+
+.azioni{background:#fff;border:1px solid #E2E8F1;border-left:4px solid #D4A24C;padding:20px 22px;margin-top:16px}
+.azioni h3{margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0F2C5C}
+.azioni ul{margin:0;padding-left:20px}.azioni li{margin:6px 0;font-size:15px}
+
+.gate{background:#0F2C5C;color:#D3DDEE;padding:26px;margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+@media(max-width:800px){.gate{grid-template-columns:1fr}}
+.gate h3{margin:0 0 8px;color:#fff;font-size:22px;line-height:1.2}
+.gate ul{margin:10px 0 0;padding-left:18px;font-size:14px}
+.gate form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-width:0}
+.gate label{min-width:0}.gate input[type=text],.gate input[type=email],.gate input[type=tel]{width:100%;min-width:0}
+@media(max-width:600px){.gate form{grid-template-columns:1fr}}
+.gate label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#fff}
+.gate input[type=text],.gate input[type=email],.gate input[type=tel]{font:inherit;font-size:16px;padding:11px;border:0;border-radius:2px;color:#0F2C5C}
+.gate .chk{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:8px;font-weight:400;color:#D3DDEE}
+.gate .chk input{margin-top:3px;flex:none}
+.gate .tutta{grid-column:1/-1}
+.gate .msg{font-size:14px;color:#E9BE6E;min-height:20px}
+.ok{display:none;background:#fff;border:1px solid #E2E8F1;border-left:4px solid #1E7A4C;padding:20px 22px;margin-top:16px}
+.ok h3{margin:0 0 6px;color:#0F2C5C;font-size:20px}
+.nota{font-size:12px;color:#7A869E;margin-top:16px}
+footer{background:#0A1F44;color:#A9B8D2;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#E9BE6E}
+@media(max-width:600px){header .tel{display:none}header .btn{padding:10px 12px;font-size:11px}.f .in{flex-basis:130px}}
+
+/* report stampabile */
+#report{display:none}
+@media print{
+  header,.hero,footer,.app>div:first-child,.gate,.ok,.esempio,.noprint{display:none!important}
+  body{background:#fff;font-size:12px}
+  #report{display:block;margin-bottom:16px}
+  .app{display:block;padding:0}
+  .kpi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sem,.bar i,.riga .t i,.pg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ind,.conto,.pareggio,.azioni{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="/" aria-label="Studio Longobardi, home"><img src="img/logo-chiaro.png" alt="Studio Longobardi"></a>
+  <span style="display:flex;gap:16px;align-items:center"><a class="tel" href="tel:+390818011388">081 801 1388</a><a class="btn btn-gold" href="#analisi">Richiedi l'analisi</a></span>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="kicker">Strumento gratuito · Controllo di gestione</span>
+  <h1>Conosci i tuoi numeri in due minuti</h1>
+  <p>Inserisci i dati principali della tua impresa: il cruscotto calcola margine, punto di pareggio, flusso di cassa, tempi di incasso e mesi di autonomia, con un semaforo su ogni indicatore. I dati restano nel tuo browser.</p>
+  <ol class="passi"><li><b>1</b>Inserisci i numeri dell'ultimo anno</li><li><b>2</b>Leggi il cruscotto</li><li><b>3</b>Ricevi il report e l'analisi dello studio</li></ol>
+</div></div>
+
+<div class="wrap app">
+  <div id="dati">
+    <div class="card"><h3>1. Ricavi e costi</h3><p class="hint">Valori annui, dall'ultimo bilancio o dalla contabilità.</p>
+      <div class="f"><label for="ricavi">Ricavi annui</label><span class="in"><input id="ricavi" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="variabili">Costi variabili<small>Merci, materie prime, lavorazioni esterne, provvigioni</small></label><span class="in"><input id="variabili" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="personale">Costo del personale<small>Stipendi, contributi, TFR</small></label><span class="in"><input id="personale" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="struttura">Affitti e utenze</label><span class="in"><input id="struttura" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="altri">Altri costi fissi<small>Consulenze, marketing, assicurazioni, software…</small></label><span class="in"><input id="altri" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="compensi">Compensi di soci e amministratori</label><span class="in"><input id="compensi" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="rate">Rate annue dei finanziamenti<small>Quota capitale + interessi</small></label><span class="in"><input id="rate" type="text" inputmode="numeric"></span></div>
+    </div>
+    <div class="card"><h3>2. Cassa e capitale circolante</h3><p class="hint">Saldi di oggi, anche approssimati.</p>
+      <div class="f"><label for="liquidita">Liquidità in banca</label><span class="in"><input id="liquidita" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="crediti">Crediti verso clienti<small>Fatture emesse non ancora incassate</small></label><span class="in"><input id="crediti" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="debiti">Debiti verso fornitori<small>Fatture ricevute non ancora pagate</small></label><span class="in"><input id="debiti" type="text" inputmode="numeric"></span></div>
+      <div class="f"><label for="magazzino">Valore del magazzino</label><span class="in"><input id="magazzino" type="text" inputmode="numeric"></span></div>
+      <p class="esempio">I valori iniziali sono di un'impresa di esempio. <button type="button" id="azzera">Svuota i campi</button> · <button type="button" id="es">Ricarica l'esempio</button></p>
+    </div>
+  </div>
+
+  <div id="cruscotto" aria-live="polite">
+    <div id="report"><h2 class="mont" style="margin:0;color:#0F2C5C">Cruscotto di controllo di gestione</h2><p style="margin:4px 0 0">Studio Longobardi · <span id="rep-data"></span><span id="rep-chi"></span></p></div>
+    <div class="top">
+      <div class="kpi"><div class="l">Risultato operativo</div><div class="v" id="k-ebitda">–</div><div class="s" id="k-ebitda-s"></div></div>
+      <div class="kpi"><div class="l">Punto di pareggio</div><div class="v" id="k-bep">–</div><div class="s" id="k-bep-s"></div></div>
+      <div class="kpi"><div class="l">Mesi di autonomia</div><div class="v" id="k-aut">–</div><div class="s" id="k-aut-s"></div></div>
+    </div>
+
+    <div class="grid2" id="indicatori"></div>
+
+    <div class="conto"><h3>Dove vanno i tuoi ricavi</h3><div id="conto"></div></div>
+
+    <div class="pareggio"><h3>Quanto sei lontano dal pareggio</h3>
+      <div class="pg" id="pg"><span class="m" id="pg-bep"></span><span class="m ric" id="pg-ric"></span></div>
+      <div class="pg-leg" style="margin-top:-30px"><span>0 €</span><span>In rosso: zona di perdita · in verde: zona di utile</span><span id="pg-max"></span></div>
+    </div>
+
+    <div class="azioni"><h3>Cosa guardare per primo</h3><ul id="azioni"></ul></div>
+
+    <div class="gate" id="analisi">
+      <div>
+        <span class="kicker">Report e analisi dello studio</span>
+        <h3>Ricevi il report in PDF e il parere di un nostro professionista</h3>
+        <ul><li>Il cruscotto completo da salvare o stampare</li><li>Un professionista dello studio legge i tuoi numeri e ti ricontatta entro un giorno lavorativo</li><li>Ti diciamo da quale indicatore partire e come impostare il controllo di gestione mese per mese</li></ul>
+      </div>
+      <form id="gform" novalidate>
+        <label>Nome e cognome<input type="text" name="nome" autocomplete="name" required></label>
+        <label>Azienda<input type="text" name="azienda" autocomplete="organization"></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Telefono<input type="tel" name="telefono" autocomplete="tel" required></label>
+        <label class="chk"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="/privacy" target="_blank">informativa privacy</a> e acconsento a essere ricontattato dallo studio. Con la richiesta inviamo allo studio anche i numeri inseriti nel cruscotto.</span></label>
+        <label class="chk"><input type="checkbox" name="marketing"><span>Facoltativo: acconsento a ricevere aggiornamenti e comunicazioni dallo studio.</span></label>
+        <div class="tutta" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn btn-gold" type="submit">Ricevi report e analisi</button><span class="msg" id="gmsg" role="status"></span></div>
+      </form>
+    </div>
+    <div class="ok" id="ok"><h3>Richiesta ricevuta ✓</h3><p style="margin:0 0 14px">Un professionista dello studio ti ricontatta entro un giorno lavorativo. Intanto puoi salvare il report.</p><button class="btn btn-blue" type="button" id="stampa">Scarica il report in PDF</button></div>
+    <p class="nota">Stima indicativa basata sui dati inseriti: non sostituisce il bilancio né un'analisi professionale. Le soglie dei semafori sono di riferimento generale e vanno adattate al settore. Il risultato operativo è prima di ammortamenti, interessi e imposte; il flusso di cassa non considera imposte e investimenti.</p>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <span>Studio Longobardi · ADVANCE STP S.r.l. · P.IVA 08187871218 · Via Castellammare 71, 80054 Gragnano (NA)</span>
+  <span><a href="/">Sito dello studio</a> · <a href="/servizi/controllo-di-gestione">Controllo di gestione</a> · <a href="/privacy">Privacy</a> · <a href="/cookie">Cookie</a> · <a href="#" data-cookie-preferenze>Preferenze cookie</a></span>
+</div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var CAMPI=['ricavi','variabili','personale','struttura','altri','compensi','rate','liquidita','crediti','debiti','magazzino'];
+var ESEMPIO={ricavi:1200000,variabili:660000,personale:280000,struttura:60000,altri:90000,compensi:60000,rate:48000,liquidita:70000,crediti:240000,debiti:110000,magazzino:90000};
+var mil=function(n){var s=String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'-':'')+s};
+var eur=function(n){return isFinite(n)?mil(n)+' €':'–'};
+var pct=function(n){return isFinite(n)?(Math.round(n*10)/10).toLocaleString('it-IT')+'%':'–'};
+var num=function(s){var v=parseFloat(String(s).replace(/\./g,'').replace(',','.').replace(/[^\d.\-]/g,''));return isFinite(v)?v:0};
+var fmt=function(el){var v=num(el.value);el.value=v?mil(v):''};
+function carica(o){CAMPI.forEach(function(k){$(k).value=o[k]?mil(o[k]):''});calcola()}
+function leggi(){var d={};CAMPI.forEach(function(k){d[k]=num($(k).value)});return d}
+function sem(c){return '<span class="sem '+c+'">'+({g:'Bene',y:'Attenzione',r:'Critico'})[c]+'</span>'}
+function soglia(v,ok,att,alto){/* alto=true: più alto è meglio */return alto?(v>=ok?'g':v>=att?'y':'r'):(v<=ok?'g':v<=att?'y':'r')}
+var ULTIMO=null;
+function calcola(){
+  var d=leggi(),R=d.ricavi;
+  var mdc=R-d.variabili,mdcP=R?mdc/R*100:NaN;
+  var fissi=d.personale+d.struttura+d.altri+d.compensi;
+  var ebitda=mdc-fissi,ebitdaP=R?ebitda/R*100:NaN;
+  var bep=mdcP>0?fissi/(mdcP/100):Infinity;
+  var sicur=R&&isFinite(bep)?(R-bep)/R*100:-100;
+  var acquisti=d.variabili+d.struttura+d.altri;
+  var dso=R?d.crediti/R*365:0, dpo=acquisti?d.debiti/acquisti*365:0, dio=d.variabili?d.magazzino/d.variabili*365:0;
+  var ciclo=dso+dio-dpo, circolante=d.crediti+d.magazzino-d.debiti;
+  var uscite=(d.variabili+fissi+d.rate)/12, aut=uscite?d.liquidita/uscite:0;
+  var cassa=ebitda-d.rate, persP=R?d.personale/R*100:0;
+  var r={d:d,mdc:mdc,mdcP:mdcP,fissi:fissi,ebitda:ebitda,ebitdaP:ebitdaP,bep:bep,sicur:sicur,dso:dso,dpo:dpo,dio:dio,ciclo:ciclo,circolante:circolante,aut:aut,cassa:cassa,persP:persP};
+  ULTIMO=r;
+  $('k-ebitda').textContent=eur(ebitda);$('k-ebitda-s').textContent=R?pct(ebitdaP)+' dei ricavi':'';
+  $('k-bep').textContent=isFinite(bep)?eur(bep):'Non raggiungibile';$('k-bep-s').textContent=isFinite(bep)&&R?(sicur>=0?'Sei sopra del '+pct(sicur):'Ti manca il '+pct(-sicur)+' di fatturato'):'Il margine non copre i costi variabili';
+  $('k-aut').textContent=(Math.round(aut*10)/10).toLocaleString('it-IT');$('k-aut-s').textContent='Mesi che copri con la liquidità di oggi';
+  var I=[
+    {n:'Margine di contribuzione',v:pct(mdcP),c:soglia(mdcP,40,25,true),b:mdcP,p:'Quanto resta di ogni 100 € venduti, dopo i costi variabili: '+eur(mdc)+' l\'anno.'},
+    {n:'Margine operativo',v:pct(ebitdaP),c:soglia(ebitdaP,10,0,true),b:ebitdaP*3,p:'Il risultato della gestione prima di ammortamenti, interessi e imposte.'},
+    {n:'Margine di sicurezza',v:pct(sicur),c:soglia(sicur,20,5,true),b:sicur*2,p:'Di quanto possono calare i ricavi prima di andare in perdita.'},
+    {n:'Mesi di autonomia',v:(Math.round(aut*10)/10).toLocaleString('it-IT')+' mesi',c:soglia(aut,3,1,true),b:aut/6*100,p:'Uscite medie di un mese: '+eur(uscite)+'.'},
+    {n:'Giorni medi di incasso',v:Math.round(dso)+' giorni',c:soglia(dso,60,90,false),b:dso/120*100,p:'Quanto aspetti in media per incassare una fattura.'},
+    {n:'Giorni medi di pagamento',v:Math.round(dpo)+' giorni',c:dpo>=dso?'g':dpo>=dso-30?'y':'r',b:dpo/120*100,p:'Quanto aspettano in media i tuoi fornitori. Meglio se è vicino ai giorni di incasso.'},
+    {n:'Ciclo di cassa',v:Math.round(ciclo)+' giorni',c:soglia(ciclo,30,90,false),b:ciclo/150*100,p:'Giorni in cui anticipi tu i soldi: '+eur(circolante)+' fermi tra crediti e magazzino.'},
+    {n:'Incidenza del personale',v:pct(persP),c:soglia(persP,35,50,false),b:persP*1.5,p:'Quota dei ricavi che va in stipendi e contributi.'},
+    {n:'Flusso di cassa annuo',v:eur(cassa),c:cassa>R*.05?'g':cassa>=0?'y':'r',b:R?(cassa/R*100)*5+50:0,p:'Risultato operativo meno le rate dei finanziamenti, prima delle imposte.'}
+  ];
+  var col={g:'#2E9A63',y:'#D4A24C',r:'#C8443A'};
+  $('indicatori').innerHTML=I.map(function(x){return '<div class="ind"><div class="h"><span class="n">'+x.n+'</span>'+sem(x.c)+'</div><div class="v">'+x.v+'</div><div class="bar"><i style="width:'+Math.max(3,Math.min(100,x.b||0))+'%;background:'+col[x.c]+'"></i></div><p>'+x.p+'</p></div>'}).join('');
+  /* dove vanno i ricavi */
+  var voci=[['Costi variabili',d.variabili,'#8FA3C4'],['Personale',d.personale,'#5B7BB0'],['Affitti e utenze',d.struttura,'#3D5F99'],['Altri costi fissi',d.altri,'#2A4C86'],['Compensi soci',d.compensi,'#1B3C73'],['Rate finanziamenti',d.rate,'#9A6F1E'],[cassa>=0?'Resta in cassa':'Manca di cassa',Math.abs(cassa),cassa>=0?'#2E9A63':'#C8443A']];
+  var max=Math.max(R,1);
+  $('conto').innerHTML=voci.map(function(v){return '<div class="riga"><span>'+v[0]+'</span><span class="t"><i style="width:'+Math.min(100,v[1]/max*100)+'%;background:'+v[2]+'"></i></span><b>'+eur(v[1])+(R?' <small style="font-weight:400;color:#7A869E">'+pct(v[1]/R*100)+'</small>':'')+'</b></div>'}).join('');
+  /* pareggio */
+  var scala=Math.max(R,isFinite(bep)?bep:0)*1.25||1, pb=isFinite(bep)?Math.min(100,bep/scala*100):100, pr=Math.min(100,R/scala*100);
+  $('pg').style.setProperty('--p',pb+'%');
+  $('pg-bep').style.left=pb+'%';$('pg-bep').textContent='Pareggio '+(isFinite(bep)?eur(bep):'–');
+  $('pg-ric').style.left=pr+'%';$('pg-ric').textContent='Tu '+eur(R);
+  var vicino=Math.abs(pb-pr)<18;$('pg-ric').style.top=vicino?'40px':'-24px';$('pg-ric').classList.toggle('sotto',vicino);
+  $('pg-max').textContent=eur(scala);
+  /* azioni */
+  var A=[];
+  if(aut<1)A.push('<b>Liquidità:</b> copri meno di un mese di uscite. Prepara subito un piano di tesoreria a 13 settimane e valuta una linea di credito prima di averne bisogno.');
+  else if(aut<3)A.push('<b>Liquidità:</b> l\'obiettivo è avere almeno 3 mesi di uscite coperti. Tieni sotto controllo incassi e scadenze ogni settimana.');
+  if(dso>60)A.push('<b>Incassi:</b> incassi in media dopo '+Math.round(dso)+' giorni. Ridurli di 15 giorni libererebbe circa '+eur(R/365*15)+' di cassa.');
+  if(sicur<5)A.push('<b>Pareggio:</b> sei troppo vicino (o sotto) al punto di pareggio. Lavora su prezzi e costi fissi prima di aumentare il fatturato.');
+  else if(sicur<20)A.push('<b>Pareggio:</b> un calo dei ricavi del '+pct(sicur)+' ti porterebbe in perdita. Rafforza il margine o riduci i costi fissi.');
+  if(mdcP<25)A.push('<b>Margine:</b> resta poco di ogni vendita. Rivedi listini, sconti e costo d\'acquisto dei prodotti principali.');
+  if(persP>50)A.push('<b>Personale:</b> pesa più della metà dei ricavi. Verifica produttività e incentivi all\'assunzione disponibili.');
+  if(ciclo>90)A.push('<b>Capitale circolante:</b> '+eur(circolante)+' sono fermi tra crediti e magazzino. È lì la cassa da liberare.');
+  if(!A.length)A.push('I tuoi indicatori sono in buona salute. Il passo successivo è controllarli <b>ogni mese</b> con un budget, per accorgerti subito degli scostamenti.');
+  $('azioni').innerHTML=A.slice(0,4).map(function(a){return '<li>'+a+'</li>'}).join('');
+}
+CAMPI.forEach(function(k){var el=$(k);el.addEventListener('input',calcola);el.addEventListener('blur',function(){fmt(el);calcola()})});
+$('azzera').onclick=function(){carica({})};$('es').onclick=function(){carica(ESEMPIO)};
+carica(ESEMPIO);
+
+/* richiesta: report + analisi */
+var ONLINE=/(^|\.)studiolongobardi\.it$|\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+var f=$('gform'),m=$('gmsg'),b=f.querySelector('[type=submit]');
+
+function mostraOk(nome){f.parentNode.style.display='none';$('ok').style.display='block';$('rep-data').textContent=new Date().toLocaleDateString('it-IT');$('rep-chi').textContent=nome?' · '+nome:'';$('ok').scrollIntoView({behavior:'smooth',block:'center'})}
+f.addEventListener('submit',function(e){
+  e.preventDefault();m.textContent='';
+  var v=function(n){var x=f.querySelector('[name='+n+']');return x.type==='checkbox'?x.checked:x.value.trim()};
+  if(!v('nome'))return m.textContent='Scrivi nome e cognome.';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')))return m.textContent="Controlla l'indirizzo email.";
+  if(v('telefono').replace(/\D/g,'').length<6)return m.textContent='Inserisci un numero di telefono valido.';
+  if(!v('privacy'))return m.textContent='Serve il consenso privacy.';
+  var r=ULTIMO,d=r.d;
+  var riass='Richiesta dal cruscotto di controllo di gestione. Ricavi '+eur(d.ricavi)+'; margine di contribuzione '+pct(r.mdcP)+'; risultato operativo '+eur(r.ebitda)+' ('+pct(r.ebitdaP)+'); punto di pareggio '+(isFinite(r.bep)?eur(r.bep):'non raggiungibile')+'; mesi di autonomia '+(Math.round(r.aut*10)/10)+'; incasso medio '+Math.round(r.dso)+' gg; pagamento medio '+Math.round(r.dpo)+' gg; ciclo di cassa '+Math.round(r.ciclo)+' gg; flusso di cassa '+eur(r.cassa)+'.';
+  if(!ONLINE){m.textContent='Anteprima: sul sito la richiesta arriva nell\'area staff.';mostraOk(v('nome'));return}
+  b.disabled=true;m.textContent='Invio in corso…';
+  fetch('/api/richiesta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:'contatto',area:'Controllo di gestione',nome:v('nome'),azienda:v('azienda'),email:v('email'),telefono:v('telefono'),messaggio:riass,privacy:true,marketing:v('marketing'),t:Math.round(performance.now())})})
+  .then(function(x){return x.json().catch(function(){return{}}).then(function(j){if(!x.ok||!j.ok)throw new Error(j.error||'Invio non riuscito. Chiamaci allo 081 801 1388.')})})
+  .then(function(){try{window.SLConsenso&&SLConsenso.evento('Lead',{content_name:'Cruscotto'});window.va('event',{name:'Cruscotto controllo di gestione'})}catch(_){}mostraOk(v('nome'))})
+  .catch(function(e){m.textContent=e.message;b.disabled=false});
+});
+$('stampa').onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>
