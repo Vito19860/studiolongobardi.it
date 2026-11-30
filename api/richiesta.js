@@ -71,7 +71,7 @@ export default async function handler(req, res) {
     azienda: clip(b.azienda, 160) || null,
     area: tipo === "test" ? "Check-up fiscale" : (AREE.includes(b.area) ? b.area : "Altro"),
     messaggio: sim
-      ? `Simulazione: fatturato ${euro(sim.fatturato)}, costi ${euro(sim.costi)}, collaboratori ${euro(sim.collaboratori)}. Forma più leggera: ${sim.forma}. Risparmio stimato: ${euro(sim.risparmio)} l'anno.` + (sim.leve.length ? ` Leve attive: ${sim.leve.map((k) => NOMI_LEVE[k]).join(", ")}.` : "")
+      ? `Richiesta di check-up dal simulatore. Simulazione: fatturato ${euro(sim.fatturato)}, costi ${euro(sim.costi)}, collaboratori ${euro(sim.collaboratori)}. Forma più leggera: ${sim.forma}. Risparmio stimato: ${euro(sim.risparmio)} l'anno.` + (sim.leve.length ? ` Leve attive: ${sim.leve.map((k) => NOMI_LEVE[k]).join(", ")}.` : "")
       : (clip(b.messaggio, 4000) || null),
     dati,
     consenso_privacy: true,
@@ -88,7 +88,7 @@ export default async function handler(req, res) {
 
   const titolo = tipo === "test"
     ? `Test d'impresa: ${nome} · ${dati ? dati.punteggio + "/12" : ""}${dati && dati.pilastro_debole ? " · da rafforzare: " + dati.pilastro_debole : ""}`
-    : sim ? `Simulatore: ${nome} · risparmio stimato ${euro(sim.risparmio)} l'anno` : `Nuova richiesta: ${row.area} · ${nome}`;
+    : sim ? `Check-up dal simulatore: ${nome} · risparmio stimato ${euro(sim.risparmio)} l'anno` : `Nuova richiesta: ${row.area} · ${nome}`;
   await notifica(titolo, {
     Nome: nome, Email: row.email, Telefono: row.telefono, Azienda: row.azienda, Area: row.area,
     Messaggio: row.messaggio,
