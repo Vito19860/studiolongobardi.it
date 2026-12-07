@@ -40,6 +40,8 @@ PAGINE = {
                  "Richiedi una consulenza allo Studio Longobardi: Via Castellammare 71, Gragnano (NA). Tel. 081 801 1388, dal lunedì al venerdì dalle 9 alle 19:30."),
     "blog": ("/approfondimenti", "Approfondimenti fiscali e del lavoro · Il blog dello Studio Longobardi",
              "Articoli, novità e scadenze su fisco, lavoro, holding e incentivi, scritti dai professionisti dello Studio Longobardi."),
+    "simulatore-compenso": ("/simulatore-compenso", "Simulatore compenso amministratore 2026: netto, INPS e tasse · Studio Longobardi",
+                            "Calcola quanto ti resta del compenso da amministratore: contributi INPS, IRPEF, addizionali, costo per la società e netto reale al mese. Strumento gratuito dello Studio Longobardi."),
     "privacy": ("/privacy", "Privacy policy · Studio Longobardi", "Informativa sul trattamento dei dati personali di www.studiolongobardi.it."),
     "cookie": ("/cookie", "Cookie policy · Studio Longobardi", "Quali cookie e strumenti usa www.studiolongobardi.it e come gestire le tue preferenze."),
     "note-legali": ("/note-legali", "Note legali · Studio Longobardi", "Informazioni societarie di ADVANCE STP S.r.l., che opera con il marchio Studio Longobardi."),
