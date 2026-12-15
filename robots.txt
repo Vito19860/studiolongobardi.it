@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /staff
+Disallow: /preventivi
 Disallow: /download/
 Disallow: /api/
 Sitemap: https://www.studiolongobardi.it/sitemap.xml

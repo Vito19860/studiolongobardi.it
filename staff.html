@@ -50,6 +50,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 .nav{display:flex;gap:6px;margin-left:24px}
 .nav button{font:700 12px Montserrat,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:transparent;color:#D3DDEE;border:0;border-bottom:3px solid transparent;padding:14px 10px;cursor:pointer;min-height:44px}
 .nav button.on{color:#fff;border-bottom-color:#D4A24C}
+.nav a{font:700 12px Montserrat,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D3DDEE;text-decoration:none;border-bottom:3px solid transparent;padding:14px 10px;min-height:44px;display:inline-flex;align-items:center}.nav a:hover{color:#fff}
 .badge{display:inline-block;min-width:20px;padding:2px 6px;border-radius:999px;background:#D4A24C;color:#0A1F44;font-size:11px;margin-left:6px;text-align:center}
 .filtri{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .filtri select,.filtri input{width:auto;min-width:180px}
@@ -72,7 +73,7 @@ label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
 <header><div class="wrap bar">
   <a href="/"><img src="img/logo-chiaro.png" alt="Studio Longobardi"></a>
   <span class="mont up" style="font-size:13px;font-weight:800;color:#E9BE6E">Area staff</span>
-  <nav class="nav" id="nav" hidden><button type="button" data-v="articoli" class="on">Articoli</button><button type="button" data-v="richieste">Richieste<span class="badge" id="nuove" hidden></span></button></nav>
+  <nav class="nav" id="nav" hidden><button type="button" data-v="articoli" class="on">Articoli</button><button type="button" data-v="richieste">Richieste<span class="badge" id="nuove" hidden></span></button><a href="/preventivi">Preventivi</a></nav>
   <span id="chi" style="margin-left:auto;font-size:14px;color:#D3DDEE"></span>
   <button id="esci" class="btn ghost" hidden>Esci</button>
 </div></header>
@@ -224,7 +225,7 @@ function entra(){
   .then(function(r){
     if(!r||!r.length||!r[0].attivo){vista('v-login');msg('#f-login .msg','Il tuo account non è ancora abilitato: chiedi a Vito di aggiungerti allo staff.');return}
     ME=r[0];$('#chi').textContent=ME.nome+' · '+({autore:'Autore',direzione:'Direzione',marketing:'Marketing',segreteria:'Segreteria'})[ME.ruolo];$('#esci').hidden=false;
-    if(vedeR()){$('#nav').hidden=false;contaNuove();}
+    $('#nav').hidden=false;if(vedeR())contaNuove();else $('#nav [data-v=richieste]').hidden=true;
     if(ME.ruolo==='segreteria')apriRichieste();else elenco();
   }).catch(function(){S=null;try{sessionStorage.removeItem('sl_staff')}catch(e){}vista('v-login')});
 }

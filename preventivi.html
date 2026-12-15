@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Preventivi · Area staff · Studio Longobardi</title>
+<style>
+@font-face{font-family:Montserrat;src:url(fonts/montserrat.woff) format("woff");font-weight:500 800;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff) format("woff");font-weight:400 600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F3F6FB;color:#0F2C5C;font-size:16px}
+a{color:#9A6F1E}
+.mont{font-family:Montserrat,Inter,sans-serif}.up{text-transform:uppercase;letter-spacing:.1em}
+header{background:#0F2C5C;color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.bar{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap}
+.bar img{height:38px}
+.btn{font:700 13px Montserrat,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:0;border-radius:2px;padding:12px 18px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:disabled{opacity:.5;cursor:default}
+.gold{background:#D4A24C;color:#0A1F44}.blue{background:#0F2C5C;color:#fff}.line{background:#fff;color:#0F2C5C;border:1px solid #C9D3E3}.red{background:#fff;color:#A33A35;border:1px solid #E5B9B6}.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+input,select,textarea{font:inherit;font-size:15px;padding:10px;border:1px solid #C9D3E3;border-radius:2px;background:#fff;color:#0F2C5C;width:100%}
+textarea{min-height:140px;line-height:1.55;resize:vertical}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
+.card{background:#fff;border:1px solid #E2E8F1;border-radius:2px}
+.msg{font-size:14px;color:#9A6F1E;min-height:20px}
+.stato{font:800 11px Montserrat,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:2px;white-space:nowrap}
+.s-bozza{background:#E9EEF6;color:#5E6B85}.s-inviato{background:#FBF1DF;color:#9A6F1E}.s-accettato{background:#E3F3EA;color:#2E7D55}.s-rifiutato{background:#FBE7E6;color:#A33A35}
+.filtri{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 16px}
+.filtri select,.filtri input{width:auto;min-width:190px}
+.lista{display:flex;flex-direction:column;gap:8px}
+.riga{display:flex;gap:16px;align-items:center;padding:14px 18px;cursor:pointer;flex-wrap:wrap}
+.riga:hover{border-color:#D4A24C}
+.riga b{font-size:16px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin:22px 0 60px;align-items:start}
+@media(max-width:1000px){.ed{grid-template-columns:1fr}}
+.sez{padding:20px 22px;margin-bottom:16px}
+.sez h3{margin:0 0 12px;font:800 13px Montserrat,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9A6F1E}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+.cat{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.cat button{font:600 13px Inter,sans-serif;background:#F3F6FB;border:1px solid #DCE3EE;border-radius:999px;padding:7px 12px;cursor:pointer;color:#0F2C5C}
+.cat button:hover{border-color:#D4A24C;background:#FBF6EC}
+.cat h4{width:100%;margin:8px 0 0;font:800 11px Montserrat,Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5E6B85}
+table.voci{width:100%;border-collapse:collapse;font-size:14px}
+table.voci th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5E6B85;text-align:left;padding:6px 4px;border-bottom:1px solid #E2E8F1}
+table.voci td{padding:6px 4px;border-bottom:1px solid #EEF2F7;vertical-align:top}
+table.voci input,table.voci select{padding:7px;font-size:14px}
+table.voci .n{width:70px}table.voci .p{width:110px}table.voci .u{width:118px}
+table.voci td.t{text-align:right;white-space:nowrap;font-weight:600;padding-top:14px}
+.x{background:none;border:0;color:#A33A35;font-size:20px;cursor:pointer;padding:4px 6px}
+.hint{display:block;font-size:11px;color:#9A6F1E;margin-top:3px}
+.tot{display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:15px;margin-top:14px}
+.tot b{text-align:right}.tot .big{font:800 20px Montserrat,Inter,sans-serif}
+.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500}.chk input{width:auto}
+.azioni{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.anteprima{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:#fff;border:1px solid #E2E8F1;padding:0}
+@media(max-width:1000px){.anteprima{position:static;max-height:none}}
+[hidden]{display:none!important}
+
+/* ---- documento (anteprima, PDF e Word) ---- */
+.doc{font-family:Calibri,Inter,Arial,sans-serif;color:#1d2433;font-size:13.5px;line-height:1.5;padding:0 34px 30px}
+.doc .ci{display:block;width:calc(100% + 68px);margin:0 -34px 10px}
+.doc h1{font:800 17px Montserrat,Arial,sans-serif;text-align:center;margin:12px 0 2px;color:#0F2C5C}
+.doc h2{font:800 15px Montserrat,Arial,sans-serif;text-align:center;margin:0 0 16px;color:#0F2C5C}
+.doc h3{font:800 13.5px Arial,sans-serif;margin:18px 0 6px;color:#0F2C5C;text-transform:uppercase;break-after:avoid;page-break-after:avoid}
+.doc p{margin:0 0 8px}
+.doc table{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.doc th,.doc td{border:1px solid #9aa6bb;padding:5px 8px;text-align:left;vertical-align:top}
+.doc th{background:#EEF2F8}
+.doc td.r,.doc th.r{text-align:right;white-space:nowrap}
+.doc .riep td{border:0;border-bottom:1px solid #d5dbe6;padding:4px 8px}
+.doc .riep tr.fin td{font-weight:800;border-bottom:2px solid #0F2C5C}
+.doc .firme{display:flex;justify-content:space-between;gap:40px;margin-top:34px}
+.doc .firme div{flex:1}.doc .firme span{display:block;border-bottom:1px solid #1d2433;height:40px}
+.doc .rel{page-break-before:always;break-before:page}
+.doc .pie{margin-top:26px;padding-top:8px;border-top:1px solid #c9d3e3;font-size:11px;color:#5e6b85;text-align:center}
+#stampa{display:none}
+@media print{
+  @page{size:A4;margin:8mm 0 12mm}
+  body{background:#fff}
+  body>*:not(#stampa){display:none!important}
+  #stampa{display:block}
+  #stampa .doc{padding:0 16mm}
+  #stampa .doc .ci{width:calc(100% + 32mm);margin:0 -16mm 10px}
+  .doc table,.doc .firme{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="/staff"><img src="img/logo-chiaro.png" alt="Studio Longobardi"></a>
+  <span class="mont up" style="font-size:13px;font-weight:800;color:#E9BE6E">Preventivi</span>
+  <a class="btn ghost" href="/staff" style="margin-left:auto">← Area staff</a>
+  <span id="chi" style="font-size:14px;color:#D3DDEE"></span>
+</div></header>
+
+<main id="v-entra" class="wrap" hidden><div class="card sez" style="max-width:520px;margin:70px auto">
+  <p style="margin:0 0 14px">Per usare i preventivi accedi prima all'area staff.</p>
+  <a class="btn gold" href="/staff">Vai all'accesso</a>
+</div></main>
+
+<main id="v-elenco" class="wrap" hidden>
+  <div class="filtri">
+    <button class="btn gold" id="nuovo">+ Nuovo preventivo</button>
+    <select id="f-stato"><option value="">Tutti gli stati</option><option value="bozza">Bozze</option><option value="inviato">Inviati</option><option value="accettato">Accettati</option><option value="rifiutato">Rifiutati</option></select>
+    <input id="f-cerca" type="search" placeholder="Cerca cliente o numero">
+    <button class="btn line" id="excel">Scarica Excel</button>
+  </div>
+  <div class="lista" id="lista"></div>
+</main>
+
+<main id="v-editor" class="wrap" hidden>
+  <div class="filtri" style="margin-bottom:0">
+    <button class="btn line" id="indietro">← Tutti i preventivi</button>
+    <b id="e-num" class="mont" style="font-size:18px"></b>
+    <select id="e-stato" style="width:auto;min-width:160px"><option value="bozza">Bozza</option><option value="inviato">Inviato</option><option value="accettato">Accettato</option><option value="rifiutato">Rifiutato</option></select>
+    <span class="msg" id="e-msg"></span>
+  </div>
+  <div class="ed">
+    <div>
+      <div class="card sez"><h3>Cliente</h3>
+        <div id="da-richiesta" class="g2" style="margin-bottom:10px" hidden><label style="grid-column:1/-1">Prendi i dati da una richiesta arrivata dal sito<select id="sel-richiesta"><option value="">Scegli…</option></select></label></div>
+        <div class="g2">
+          <label>Ragione sociale / Nome<input data-c="ragione"></label>
+          <label>Referente<input data-c="referente"></label>
+          <label>P.IVA / Codice fiscale<input data-c="piva"></label>
+          <label>Indirizzo<input data-c="indirizzo"></label>
+          <label>Email<input data-c="email" type="email"></label>
+          <label>Telefono<input data-c="telefono" type="tel"></label>
+        </div>
+      </div>
+
+      <div class="card sez"><h3>Prestazioni</h3>
+        <div class="cat" id="cat"></div>
+        <div style="overflow-x:auto"><table class="voci"><thead><tr><th>Prestazione</th><th>Q.tà</th><th>Prezzo €</th><th>Unità</th><th style="text-align:right">Totale</th><th></th></tr></thead><tbody id="voci"></tbody></table></div>
+        <div class="azioni" style="margin-top:10px"><button class="btn line" type="button" id="libera">+ Voce libera</button><button class="btn line" type="button" id="testo">+ Voce con prezzo a testo</button></div>
+        <p class="hint" style="font-size:12px;color:#5E6B85">"Prezzo a testo" serve per voci come "6% sul credito maturato" o "incluso": compaiono nel documento ma non entrano nei totali.</p>
+      </div>
+
+      <div class="card sez"><h3>Importi e pagamento</h3>
+        <div class="g3">
+          <label>Cassa previdenziale %<input data-k="cassa" inputmode="decimal"></label>
+          <label>IVA %<input data-k="iva" inputmode="decimal"></label>
+          <label>Acconto all'avvio %<input data-k="acconto" inputmode="decimal"></label>
+          <label>Rate del saldo<select data-k="rate"><option value="12">Mensili</option><option value="6">Bimestrali</option><option value="4">Trimestrali</option><option value="2">Semestrali</option><option value="1">Unica soluzione</option></select></label>
+          <label style="grid-column:span 2">Modalità di pagamento<input data-k="metodo"></label>
+          <label>Data del documento<input data-k="data" type="date"></label>
+          <label>Mandato dal<input data-k="dal" type="date"></label>
+          <label>al<input data-k="al" type="date"></label>
+        </div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" data-k="ritenuta"> Applica la ritenuta d'acconto del 20%</label>
+        <div class="tot" id="tot"></div>
+      </div>
+
+      <div class="card sez"><h3>Omaggi dello studio</h3>
+        <label>Uno per riga (facoltativo)<textarea data-k="omaggi" style="min-height:70px" placeholder="Pianificazione fiscale e strategica avanzata per la riduzione della tassazione"></textarea></label>
+      </div>
+
+      <div class="card sez"><h3>Relazione allegata</h3>
+        <label>Testo della relazione per il cliente (facoltativo: se è vuoto non viene stampata)<textarea id="relazione" style="min-height:220px" placeholder="Analisi della situazione, obiettivi, cosa faremo e da cosa partiamo…"></textarea></label>
+      </div>
+
+      <div class="card sez azioni">
+        <button class="btn gold" id="salva">Salva</button>
+        <button class="btn blue" id="pdf">Scarica PDF</button>
+        <button class="btn line" id="word">Scarica Word</button>
+        <button class="btn line" id="duplica">Duplica</button>
+        <button class="btn red" id="elimina" hidden>Elimina</button>
+      </div>
+    </div>
+    <div class="anteprima" id="anteprima"></div>
+  </div>
+</main>
+
+<div id="stampa"></div>
+
+<script>
+(function(){
+"use strict";
+/* ================= LISTINO DELLO STUDIO =================
+   Per cambiare prezzi o voci modifica solo questo elenco.
+   unita: 'cad.' | 'anno' | 'semestre' | '' (una tantum)
+   min/max: forbice di prezzo; da:true = prezzo "a partire da" */
+var LISTINO=[
+ {area:'Contabilità e fiscale',voci:[
+  {d:'Contabilità SRL/SRLS (fatturato fino a 500.000 €)',p:4000,u:'anno',sez:'contabile',piu:{d:'Redazione del bilancio',p:500,u:'anno',sez:'contabile'}},
+  {d:'Contabilità SRL/SRLS (fatturato oltre 500.000 €)',p:8000,u:'anno',sez:'contabile',piu:{d:'Redazione del bilancio',p:500,u:'anno',sez:'contabile'}},
+  {d:'Contabilità ditta individuale (fatturato fino a 150/200.000 €)',p:1500,u:'anno',sez:'contabile'},
+  {d:'Contabilità ditta individuale (fatturato oltre 150/200.000 €)',p:2500,max:3000,u:'anno',sez:'contabile'},
+  {d:'Dichiarazione dei redditi società',p:250,u:'',sez:'fiscale'},
+  {d:'Dichiarazione IVA annuale ed eventuali crediti da compensare',testo:'6% sul credito maturato da compensare',sez:'fiscale'},
+  {d:'Liquidazioni IVA periodiche',testo:'incluso',sez:'fiscale'},
+  {d:'Certificazioni Uniche',p:30,u:'cad.',sez:'fiscale'},
+  {d:'Visura camerale',p:20,u:'',sez:'altri'}
+ ]},
+ {area:'Lavoro e paghe',voci:[
+  {d:'Elaborazione cedolino paga',p:35,u:'cad.',sez:'lavoro'},
+  {d:'Assunzione + contratto',p:50,u:'cad.',sez:'lavoro'},
+  {d:'Richiesta DURC',p:50,u:'',sez:'lavoro'},
+  {d:'Sistemazione DURC con rateizzo',p:150,u:'',sez:'lavoro'},
+  {d:'Licenziamento / Ammonimento',p:150,u:'cad.',sez:'lavoro'},
+  {d:'Dimissioni',p:20,u:'cad.',sez:'lavoro'},
+  {d:'Comunicazioni multiple (pioggia)',p:20,max:50,u:'',sez:'lavoro'},
+  {d:'Apertura posizione INPS/INAIL',p:200,u:'',sez:'lavoro'},
+  {d:'Variazione contratto (trasformazione, proroga e distacco)',p:50,u:'cad.',sez:'lavoro'},
+  {d:'Comunicazione variazione',p:50,u:'cad.',sez:'lavoro'},
+  {d:'Conciliazione sindacale',p:200,u:'cad.',sez:'lavoro'},
+  {d:'Formazione personale aziendale',p:800,u:'',sez:'lavoro'},
+  {d:'Accordo di secondo livello + incentivi (oltre 5 collaboratori)',p:6000,da:true,u:'',sez:'lavoro'}
+ ]},
+ {area:'Consulenza',voci:[
+  {d:'Pianificazione fiscale avanzata',p:8000,da:true,u:'semestre',sez:'consulenza'},
+  {d:'Costituzione holding e patti parasociali',p:3000,u:'',sez:'consulenza'},
+  {d:'Mantenimento holding',p:4000,u:'anno',sez:'consulenza'}
+ ]}
+];
+/* sezioni del documento, come nell'accordo economico dello studio */
+var SEZ=[['contabile','Servizi contabili','Tenuta contabilità (ordinaria / semplificata). Registrazione operazioni contabili e adempimenti periodici.'],
+ ['fiscale','Adempimenti fiscali','Predisposizione e invio dichiarazioni fiscali.'],
+ ['lavoro','Area lavoro','Gestione amministrativa del personale.'],
+ ['consulenza','Consulenza',''],
+ ['altri','Altri adempimenti','']];
+var PRED={cassa:4,iva:22,acconto:30,rate:'4',metodo:'Addebito diretto SEPA sul conto corrente del Cliente',ritenuta:false,omaggi:''};
+/* ======================================================= */
+
+var CFG=null,S=null,ME=null,L=[],P=null,RICH=null;
+var $=function(s){return document.querySelector(s)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function n(v){var x=parseFloat(String(v==null?'':v).replace(/\./g,'').replace(',','.'));return isFinite(x)?x:0}
+function eur(v){return (Math.round(v*100)/100).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'})+' €'}
+function oggi(){return new Date().toISOString().slice(0,10)}
+function dIt(s){if(!s)return '';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function vista(id){['v-entra','v-elenco','v-editor'].forEach(function(v){$('#'+v).hidden=v!==id});window.scrollTo(0,0)}
+
+/* --- sessione: la stessa dell'area staff (stessa scheda del browser) --- */
+function salvaS(j){S={access_token:j.access_token,refresh_token:j.refresh_token,scade:Date.now()+(j.expires_in||3600)*1000,uid:(j.user&&j.user.id)||S&&S.uid};try{sessionStorage.setItem('sl_staff',JSON.stringify(S))}catch(e){}}
+function auth(path,body,tk){return fetch(CFG.url+'/auth/v1/'+path,{method:body?'POST':'GET',headers:Object.assign({apikey:CFG.anon,'Content-Type':'application/json'},tk?{Authorization:'Bearer '+tk}:{}),body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||'Errore '+r.status);return j})})}
+function token(){
+  if(S&&S.scade-Date.now()>60000)return Promise.resolve(S.access_token);
+  if(!S||!S.refresh_token)return Promise.reject(new Error('Accesso scaduto'));
+  return auth('token?grant_type=refresh_token',{refresh_token:S.refresh_token}).then(function(j){salvaS(j);return S.access_token});
+}
+function api(path,opt){opt=opt||{};
+  return token().then(function(t){return fetch(CFG.url+'/rest/v1/'+path,{method:opt.method||'GET',headers:Object.assign({apikey:CFG.anon,Authorization:'Bearer '+t,'Content-Type':'application/json'},opt.prefer?{Prefer:opt.prefer}:{}),body:opt.body?JSON.stringify(opt.body):undefined})})
+  .then(function(r){return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok)throw new Error((j&&(j.message||j.hint))||'Errore '+r.status);return j})});
+}
+
+fetch('/api/config').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
+  CFG=c;try{S=JSON.parse(sessionStorage.getItem('sl_staff'))}catch(e){S=null}
+  if(!S){vista('v-entra');return}
+  return token().then(function(t){return auth('user',null,t)}).then(function(u){return api('staff?user_id=eq.'+u.id+'&select=*')}).then(function(r){
+    if(!r||!r.length||!r[0].attivo){vista('v-entra');return}
+    ME=r[0];$('#chi').textContent=ME.nome;elenco();
+  });
+}).catch(function(){vista('v-entra')});
+
+/* --- elenco --- */
+var SN={bozza:'Bozza',inviato:'Inviato',accettato:'Accettato',rifiutato:'Rifiutato'};
+function elenco(){vista('v-elenco');$('#lista').innerHTML='<p>Caricamento…</p>';
+  api('preventivi?select=*&order=creato_il.desc&limit=2000').then(function(r){L=r||[];mostra()}).catch(function(e){
+    $('#lista').innerHTML=/preventivi/.test(e.message)?'<p style="color:#A33A35">La tabella dei preventivi non c\'è ancora: esegui una volta il file <b>supabase/preventivi.sql</b> nel SQL Editor di Supabase.</p>':esc(e.message)});
+}
+function filtrati(){var s=$('#f-stato').value,q=$('#f-cerca').value.trim().toLowerCase();
+  return L.filter(function(x){return(!s||x.stato===s)&&(!q||((x.cliente&&x.cliente.ragione||'')+' '+x.numero+' '+(x.cliente&&x.cliente.referente||'')).toLowerCase().indexOf(q)>=0)})}
+function mostra(){var F=filtrati();
+  $('#lista').innerHTML=F.length?F.map(function(x){var c=x.cliente||{},t=x.totali||{};
+    return '<div class="card riga" data-id="'+x.id+'"><span class="stato s-'+esc(x.stato)+'">'+SN[x.stato]+'</span><b>'+esc(x.numero||'')+'</b><span style="flex:1 1 260px"><b>'+esc(c.ragione||'Senza nome')+'</b>'+(c.referente?' · '+esc(c.referente):'')+'</span><span>'+(t.totale!=null?eur(t.totale):'')+'</span><span style="font-size:13px;color:#5E6B85">'+esc(x.creato_da_nome||'')+' · '+dIt((x.creato_il||'').slice(0,10))+'</span></div>'}).join(''):'<p>Nessun preventivo.</p>';
+  [].forEach.call(document.querySelectorAll('#lista .riga'),function(el){el.onclick=function(){apri(L.filter(function(x){return x.id===el.dataset.id})[0])}});
+}
+$('#f-stato').onchange=mostra;$('#f-cerca').oninput=mostra;
+$('#excel').onclick=function(){
+  var R=[['Numero','Stato','Cliente','Referente','Email','Telefono','Imponibile','Totale','Creato da','Data']].concat(filtrati().map(function(x){var c=x.cliente||{},t=x.totali||{};return[x.numero,SN[x.stato],c.ragione,c.referente,c.email,c.telefono,t.imponibile,t.totale,x.creato_da_nome,dIt((x.creato_il||'').slice(0,10))]}));
+  var csv='﻿'+R.map(function(r){return r.map(function(v){v=v==null?'':String(v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='preventivi.csv';a.click();
+};
+
+/* --- editor --- */
+function nuovoP(){var a=new Date().getFullYear()+1;
+  return{id:null,stato:'bozza',cliente:{},voci:[],relazione:'',condizioni:Object.assign({},PRED,{data:oggi(),dal:a+'-01-01',al:a+'-12-31'})}}
+$('#nuovo').onclick=function(){apri(nuovoP())};
+$('#indietro').onclick=elenco;
+function apri(x){P=JSON.parse(JSON.stringify(x));P.condizioni=Object.assign({},PRED,P.condizioni||{});
+  vista('v-editor');$('#e-msg').textContent='';$('#e-num').textContent=P.numero?'Preventivo '+P.numero:'Nuovo preventivo';$('#e-stato').value=P.stato;
+  [].forEach.call(document.querySelectorAll('[data-c]'),function(el){el.value=(P.cliente||{})[el.dataset.c]||''});
+  [].forEach.call(document.querySelectorAll('[data-k]'),function(el){var v=P.condizioni[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v});
+  $('#relazione').value=P.relazione||'';$('#elimina').hidden=!P.id||ME.ruolo!=='direzione';$('#duplica').hidden=!P.id;
+  caricaRichieste();disegnaVoci();
+}
+function leggi(){
+  P.cliente={};[].forEach.call(document.querySelectorAll('[data-c]'),function(el){P.cliente[el.dataset.c]=el.value.trim()});
+  [].forEach.call(document.querySelectorAll('[data-k]'),function(el){P.condizioni[el.dataset.k]=el.type==='checkbox'?el.checked:el.value});
+  P.relazione=$('#relazione').value;P.stato=$('#e-stato').value;
+}
+$('#cat').innerHTML=LISTINO.map(function(g,gi){return '<h4>'+esc(g.area)+'</h4>'+g.voci.map(function(v,vi){return '<button type="button" data-g="'+gi+'" data-v="'+vi+'">+ '+esc(v.d)+'</button>'}).join('')}).join('');
+function riga(v){return{d:v.d,q:1,p:v.p==null?null:v.p,u:v.u||'',testo:v.testo||null,min:v.p,max:v.max||null,da:!!v.da,sez:v.sez||'altri'}}
+[].forEach.call(document.querySelectorAll('#cat button'),function(b){b.onclick=function(){leggi();var v=LISTINO[b.dataset.g].voci[b.dataset.v];P.voci.push(riga(v));if(v.piu)P.voci.push(riga(v.piu));disegnaVoci()}});
+$('#libera').onclick=function(){leggi();P.voci.push({d:'',q:1,p:0,u:'',sez:'altri'});disegnaVoci()};
+$('#testo').onclick=function(){leggi();P.voci.push({d:'',testo:'incluso',sez:'altri'});disegnaVoci()};
+var UN=[['','una tantum'],['cad.','cad.'],['anno','all\'anno'],['semestre','a semestre'],['mese','al mese']];
+function disegnaVoci(){
+  $('#voci').innerHTML=P.voci.map(function(v,i){
+    var hint=v.max?'Listino '+eur(v.min)+' – '+eur(v.max):v.da?'Listino da '+eur(v.min):'';
+    return '<tr data-i="'+i+'"><td><input data-f="d" value="'+esc(v.d)+'" placeholder="Descrizione"><select data-f="sez" style="margin-top:4px;font-size:12px;padding:5px">'+SEZ.map(function(s){return '<option value="'+s[0]+'"'+(v.sez===s[0]?' selected':'')+'>Sezione: '+s[1]+'</option>'}).join('')+'</select></td>'+
+      (v.testo!=null?'<td colspan="3"><input data-f="testo" value="'+esc(v.testo)+'"></td><td class="t">—</td>':
+      '<td><input class="n" data-f="q" inputmode="decimal" value="'+esc(String(v.q).replace('.',','))+'"></td><td><input class="p" data-f="p" inputmode="decimal" value="'+esc(String(v.p).replace('.',','))+'">'+(hint?'<span class="hint">'+hint+'</span>':'')+'</td><td><select class="u" data-f="u">'+UN.map(function(u){return '<option value="'+u[0]+'"'+(v.u===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></td><td class="t">'+eur(n(v.q)*n(v.p))+'</td>')+
+      '<td><button class="x" type="button" title="Togli" data-x="'+i+'">×</button></td></tr>'}).join('')||'<tr><td colspan="6" style="color:#5E6B85;padding:12px 4px">Aggiungi le prestazioni dal listino qui sopra.</td></tr>';
+  aggiorna();
+}
+$('#voci').addEventListener('input',function(e){var tr=e.target.closest('tr');if(!tr||!e.target.dataset.f)return;var v=P.voci[tr.dataset.i],f=e.target.dataset.f;v[f]=f==='q'||f==='p'?e.target.value:e.target.value;
+  if(f==='q'||f==='p'){tr.querySelector('.t').textContent=eur(n(v.q)*n(v.p))}aggiorna()});
+$('#voci').addEventListener('change',function(e){if(e.target.dataset.f==='sez'||e.target.dataset.f==='u'){aggiorna()}});
+$('#voci').addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(b){leggi();P.voci.splice(+b.dataset.x,1);disegnaVoci()}});
+document.querySelector('#v-editor').addEventListener('input',function(e){if(!e.target.closest('#voci'))aggiorna()});
+document.querySelector('#v-editor').addEventListener('change',function(e){if(!e.target.closest('#voci'))aggiorna()});
+
+function conti(p){var c=p.condizioni,imp=0;
+  p.voci.forEach(function(v){if(v.testo==null)imp+=n(v.q)*n(v.p)});
+  var cassa=imp*n(c.cassa)/100,iva=(imp+cassa)*n(c.iva)/100,tot=imp+cassa+iva,rit=c.ritenuta?imp*.2:0,dovuto=tot-rit,acc=dovuto*n(c.acconto)/100,nr=+c.rate||1,rata=(dovuto-acc)/nr;
+  var r=function(x){return Math.round(x*100)/100};
+  return{imponibile:r(imp),cassa:r(cassa),iva:r(iva),totale:r(tot),ritenuta:r(rit),dovuto:r(dovuto),acconto:r(acc),rate:nr,rata:r(rata)};
+}
+var RN={12:'mensili',6:'bimestrali',4:'trimestrali',2:'semestrali',1:''};
+function aggiorna(){leggi();var t=conti(P),c=P.condizioni;P.totali=t;
+  $('#tot').innerHTML='<span>Imponibile</span><b>'+eur(t.imponibile)+'</b><span>Cassa previdenziale '+esc(c.cassa)+'%</span><b>'+eur(t.cassa)+'</b><span>IVA '+esc(c.iva)+'%</span><b>'+eur(t.iva)+'</b><span class="big">Totale</span><b class="big">'+eur(t.totale)+'</b>'+
+    (t.ritenuta?'<span>Ritenuta d\'acconto 20%</span><b>-'+eur(t.ritenuta)+'</b><span>Netto da pagare</span><b>'+eur(t.dovuto)+'</b>':'')+
+    '<span>Acconto all\'avvio ('+esc(c.acconto)+'%)</span><b>'+eur(t.acconto)+'</b><span>'+(t.rate>1?t.rate+' rate '+RN[t.rate]+' da':'Saldo')+'</span><b>'+eur(t.rata)+'</b>';
+  $('#anteprima').innerHTML=documento(P);
+}
+
+/* --- documento (stesso testo dell'accordo economico dello studio) --- */
+function documento(p,assoluto){var c=p.cliente||{},k=p.condizioni,t=conti(p),img=(assoluto?'https://www.studiolongobardi.it/':'')+'img/carta-intestata.jpg';
+  var h='<div class="doc"><img class="ci" src="'+img+'" alt="Studio Longobardi">';
+  h+='<p style="text-align:right;margin:0">'+(p.numero?'Preventivo n. '+esc(p.numero)+' · ':'')+'Gragnano, '+dIt(k.data)+'</p>';
+  h+='<h1>ALLEGATO A</h1><h2>ACCORDO ECONOMICO – COMPENSI PROFESSIONALI</h2>';
+  h+='<p>Contratto di incarico professionale tra <b>Studio Longobardi</b> (ADVANCE STP S.r.l., P.IVA 08187871218, Via Castellammare 71, 80054 Gragnano NA) e</p>';
+  h+='<p><b>Cliente:</b> '+esc(c.ragione||'________________')+(c.piva?' · P.IVA/CF '+esc(c.piva):'')+(c.indirizzo?' · '+esc(c.indirizzo):'')+(c.referente?'<br><b>Referente:</b> '+esc(c.referente):'')+'</p>';
+  var i=0;
+  SEZ.forEach(function(s){var V=p.voci.filter(function(v){return (v.sez||'altri')===s[0]&&(v.d||'').trim()});if(!V.length)return;i++;
+    h+='<h3>'+i+'. '+esc(s[1])+'</h3>'+(s[2]?'<p>'+esc(s[2])+'</p>':'');
+    h+='<table><thead><tr><th>Prestazione</th><th class="r">Compenso</th></tr></thead><tbody>'+V.map(function(v){
+      var pr=v.testo!=null?esc(v.testo):(v.da?'da ':'')+eur(n(v.p))+(v.u?(v.u==='cad.'?' cad.':' '+({anno:'all\'anno',semestre:'a semestre',mese:'al mese'})[v.u]):'')+(v.testo==null&&n(v.q)!==1?' × '+String(v.q).replace('.',',')+' = '+eur(n(v.q)*n(v.p)):'');
+      return '<tr><td>'+esc(v.d)+'</td><td class="r">'+pr+'</td></tr>'}).join('')+'</tbody></table>';
+  });
+  i++;h+='<h3>'+i+'. Compenso complessivo</h3><table class="riep"><tbody><tr><td>Imponibile</td><td class="r">'+eur(t.imponibile)+'</td></tr><tr><td>Cassa previdenziale '+esc(k.cassa)+'%</td><td class="r">'+eur(t.cassa)+'</td></tr><tr><td>IVA '+esc(k.iva)+'%</td><td class="r">'+eur(t.iva)+'</td></tr><tr class="fin"><td>Totale</td><td class="r">'+eur(t.totale)+'</td></tr>'+(t.ritenuta?'<tr><td>Ritenuta d\'acconto 20%</td><td class="r">-'+eur(t.ritenuta)+'</td></tr><tr class="fin"><td>Netto da pagare</td><td class="r">'+eur(t.dovuto)+'</td></tr>':'')+'</tbody></table>';
+  var om=String(k.omaggi||'').split(/\n/).map(function(x){return x.trim()}).filter(Boolean);
+  if(om.length){i++;h+='<h3>'+i+'. Omaggi dello Studio Longobardi</h3><ul style="margin:0 0 8px;padding-left:20px">'+om.map(function(x){return '<li><b>'+esc(x)+'</b></li>'}).join('')+'</ul>'}
+  i++;h+='<h3>'+i+'. Modalità di pagamento</h3><p>Il pagamento dei compensi professionali avverrà mediante '+esc((k.metodo||'').replace(/^./,function(x){return x.toLowerCase()}))+(t.rate>1?', con periodicità '+({12:'mensile',6:'bimestrale',4:'trimestrale',2:'semestrale'})[t.rate]:', in unica soluzione')+'.</p>';
+  if(n(k.acconto)>0)h+='<p>È inoltre previsto, all\'avvio della collaborazione'+(k.dal?' ('+dIt(k.dal)+')':'')+', il versamento di un acconto pari al <b>'+esc(k.acconto)+'%</b> dell\'importo complessivo concordato ('+eur(t.acconto)+'). Il restante importo sarà corrisposto '+(t.rate>1?'in '+t.rate+' rate '+RN[t.rate]+' da '+eur(t.rata):'in unica soluzione ('+eur(t.rata)+')')+' secondo le modalità sopra indicate.</p>';
+  h+='<p>Il Cliente si impegna a garantire la disponibilità delle somme necessarie sul conto corrente alla data prevista per l\'addebito.</p>';
+  i++;h+='<h3>'+i+'. Attività straordinarie</h3><p>Le attività straordinarie non comprese nel presente allegato economico saranno oggetto di <b>separato incarico e compenso</b>, da concordare tra le parti.</p>';
+  i++;h+='<h3>'+i+'. Revisione del compenso</h3><p>Il compenso potrà essere oggetto di revisione in caso di:</p><ul style="margin:0 0 8px;padding-left:20px"><li>aumento del volume delle operazioni contabili</li><li>incremento del numero dei dipendenti</li><li>ampliamento dell\'attività del Cliente</li><li>introduzione di nuovi adempimenti normativi</li></ul><p>come previsto dal contratto professionale.</p>';
+  if(k.dal||k.al)h+='<h3>Durata e validità del mandato</h3><p><b>Dal '+dIt(k.dal)+' al '+dIt(k.al)+'.</b></p>';
+  h+='<div class="firme"><div>Il Cliente<span></span></div><div>Studio Longobardi<span></span></div></div>';
+  h+='<div class="pie">Studio Longobardi · ADVANCE STP S.r.l. · Via Castellammare 71, 80054 Gragnano (NA) · P.IVA 08187871218 · Tel. 081 801 1388 · info@studiolongobardi.it</div>';
+  if((p.relazione||'').trim()){
+    h+='<div class="rel"><img class="ci" src="'+img+'" alt=""><h2 style="margin-top:12px">RELAZIONE</h2>'+(c.ragione?'<p style="text-align:center;margin-top:-10px">per '+esc(c.ragione)+'</p>':'')+
+      p.relazione.split(/\n{2,}/).map(function(par){return '<p>'+esc(par).replace(/\n/g,'<br>')+'</p>'}).join('')+'<div class="pie">Studio Longobardi · ADVANCE STP S.r.l. · Via Castellammare 71, 80054 Gragnano (NA) · P.IVA 08187871218</div></div>';
+  }
+  return h+'</div>';
+}
+
+/* --- salva, PDF, Word --- */
+function salva(){leggi();aggiorna();$('#e-msg').textContent='Salvataggio…';
+  var b={stato:P.stato,cliente:P.cliente,voci:P.voci,condizioni:P.condizioni,relazione:P.relazione,totali:P.totali};
+  var q=P.id?api('preventivi?id=eq.'+P.id,{method:'PATCH',body:b,prefer:'return=representation'}):api('preventivi',{method:'POST',body:b,prefer:'return=representation'});
+  return q.then(function(r){var x=r&&r[0];if(x){P.id=x.id;P.numero=x.numero;$('#e-num').textContent='Preventivo '+x.numero;$('#duplica').hidden=false;$('#elimina').hidden=ME.ruolo!=='direzione'}$('#e-msg').textContent='Salvato.';aggiorna();return x})
+  .catch(function(e){$('#e-msg').textContent=/preventivi/.test(e.message)?'Manca la tabella: esegui supabase/preventivi.sql in Supabase.':e.message;throw e});
+}
+$('#salva').onclick=function(){salva().catch(function(){})};
+function nomeFile(ext){return 'Preventivo '+(P.numero||'').replace('/','-')+' '+((P.cliente&&P.cliente.ragione)||'').replace(/[^\w\- àèéìòù]/gi,'').trim()+'.'+ext}
+$('#pdf').onclick=function(){salva().then(function(){var t=document.title;$('#stampa').innerHTML=documento(P);document.title=nomeFile('pdf').replace(/\.pdf$/,'');
+  var imgs=[].slice.call(document.querySelectorAll('#stampa img'));Promise.all(imgs.map(function(im){return im.complete?0:new Promise(function(ok){im.onload=im.onerror=ok})})).then(function(){window.print();document.title=t})}).catch(function(){})};
+$('#word').onclick=function(){salva().then(function(){
+  var css=[].slice.call(document.querySelectorAll('style')).map(function(s){return s.textContent}).join('').split('/* ---- documento')[1]||'';
+  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:21cm 29.7cm;margin:1.5cm 1.8cm}body{font-family:Calibri,Arial,sans-serif}/* ---- documento'+css.split('#stampa{display:none}')[0]+'.doc .ci{width:100%;margin:0 0 10px}.doc{padding:0}</style></head><body>'+documento(P,true)+'</body></html>';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿',html],{type:'application/msword'}));a.download=nomeFile('doc');a.click();
+}).catch(function(){})};
+$('#duplica').onclick=function(){leggi();var x=JSON.parse(JSON.stringify(P));x.id=null;x.numero=null;x.stato='bozza';x.condizioni.data=oggi();apri(x);$('#e-msg').textContent='Copia: ricordati di salvare.'};
+$('#elimina').onclick=function(){if(!P.id||!window.confirm('Eliminare definitivamente il preventivo '+P.numero+'?'))return;
+  api('preventivi?id=eq.'+P.id,{method:'DELETE'}).then(elenco).catch(function(e){$('#e-msg').textContent=e.message})};
+
+/* --- dati del cliente da una richiesta arrivata dal sito --- */
+function caricaRichieste(){
+  if(RICH){mostraR();return}
+  api('richieste?select=id,nome,azienda,email,telefono,area,creata_il&order=creata_il.desc&limit=300').then(function(r){RICH=r||[];mostraR()}).catch(function(){RICH=[]});
+}
+function mostraR(){$('#da-richiesta').hidden=!RICH.length||!!P.id;
+  $('#sel-richiesta').innerHTML='<option value="">Scegli…</option>'+RICH.map(function(x){return '<option value="'+x.id+'">'+esc(dIt((x.creata_il||'').slice(0,10))+' · '+(x.nome||'')+(x.azienda?' ('+x.azienda+')':'')+' · '+(x.area||''))+'</option>'}).join('')}
+$('#sel-richiesta').onchange=function(){var x=RICH.filter(function(r){return r.id===this.value},this)[0];if(!x)return;
+  var set=function(k,v){var el=document.querySelector('[data-c="'+k+'"]');if(el&&v)el.value=v};
+  set('ragione',x.azienda||x.nome);set('referente',x.azienda?x.nome:'');set('email',x.email);set('telefono',x.telefono);aggiorna()};
+})();
+</script>
+</body>
+</html>
