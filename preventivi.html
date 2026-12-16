@@ -54,6 +54,8 @@ label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
 .vr .k.testo{grid-template-columns:minmax(150px,1.4fr) minmax(0,2fr)}
 @media(max-width:700px){.vr .k{grid-template-columns:1fr 1fr}.vr .t{grid-column:1/-1}.vr .k.testo{grid-template-columns:1fr}}
 .vuoto{color:#5E6B85;padding:12px 4px}
+.aiuto{font-size:14px;line-height:1.6;background:#F2FAF5;border:1px solid #BFE0CC;color:#1d2433;padding:12px 14px;border-radius:2px}
+.chip-f{font:800 10px Montserrat,Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#E3F3EA;color:#2E7D55;padding:4px 8px;border-radius:2px}
 table.voci{width:100%;border-collapse:collapse;font-size:14px}
 table.voci th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5E6B85;text-align:left;padding:6px 4px;border-bottom:1px solid #E2E8F1}
 table.voci td{padding:6px 4px;border-bottom:1px solid #EEF2F7;vertical-align:top}
@@ -70,23 +72,6 @@ table.voci td.t{text-align:right;white-space:nowrap;font-weight:600;padding-top:
 @media(max-width:1000px){.anteprima{position:static;max-height:none}}
 [hidden]{display:none!important}
 
-/* ---- documento (anteprima, PDF e Word) ---- */
-.doc{font-family:Calibri,Inter,Arial,sans-serif;color:#1d2433;font-size:13.5px;line-height:1.5;padding:0 34px 30px}
-.doc .ci{display:block;width:calc(100% + 68px);margin:0 -34px 10px}
-.doc h1{font:800 17px Montserrat,Arial,sans-serif;text-align:center;margin:12px 0 2px;color:#0F2C5C}
-.doc h2{font:800 15px Montserrat,Arial,sans-serif;text-align:center;margin:0 0 16px;color:#0F2C5C}
-.doc h3{font:800 13.5px Arial,sans-serif;margin:18px 0 6px;color:#0F2C5C;text-transform:uppercase;break-after:avoid;page-break-after:avoid}
-.doc p{margin:0 0 8px}
-.doc table{width:100%;border-collapse:collapse;margin:6px 0 10px}
-.doc th,.doc td{border:1px solid #9aa6bb;padding:5px 8px;text-align:left;vertical-align:top}
-.doc th{background:#EEF2F8}
-.doc td.r,.doc th.r{text-align:right;white-space:nowrap}
-.doc .riep td{border:0;border-bottom:1px solid #d5dbe6;padding:4px 8px}
-.doc .riep tr.fin td{font-weight:800;border-bottom:2px solid #0F2C5C}
-.doc .firme{display:flex;justify-content:space-between;gap:40px;margin-top:34px}
-.doc .firme div{flex:1}.doc .firme span{display:block;border-bottom:1px solid #1d2433;height:40px}
-.doc .rel{page-break-before:always;break-before:page}
-.doc .pie{margin-top:26px;padding-top:8px;border-top:1px solid #c9d3e3;font-size:11px;color:#5e6b85;text-align:center}
 #stampa{display:none}
 @media print{
   @page{size:A4;margin:8mm 0 12mm}
@@ -173,6 +158,15 @@ table.voci td.t{text-align:right;white-space:nowrap;font-weight:600;padding-top:
         <label>Testo della relazione per il cliente (facoltativo: se è vuoto non viene stampata)<textarea id="relazione" style="min-height:220px" placeholder="Analisi della situazione, obiettivi, cosa faremo e da cosa partiamo…"></textarea></label>
       </div>
 
+      <div class="card sez" id="invio-box">
+        <h3>Firma del cliente</h3>
+        <div id="firmato" class="aiuto" hidden></div>
+        <div id="da-inviare">
+          <p style="margin:0 0 10px;font-size:14px;color:#3A4762">Il cliente riceve per email il link al preventivo: lo legge, preme "Accetto e firmo" e conferma con il codice OTP che gli arriva sulla sua email. Il preventivo passa da solo ad "Accettato".</p>
+          <div class="azioni"><button class="btn blue" id="invia">Invia al cliente per la firma</button><button class="btn line" id="copia-link" hidden>Copia il link di firma</button></div>
+          <p class="msg" id="invio-msg"></p>
+        </div>
+      </div>
       <div class="card sez azioni">
         <button class="btn gold" id="salva">Salva</button>
         <button class="btn blue" id="pdf">Scarica PDF</button>
@@ -186,7 +180,7 @@ table.voci td.t{text-align:right;white-space:nowrap;font-weight:600;padding-top:
 </main>
 
 <div id="stampa"></div>
-
+<script src="/preventivo-doc.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -227,12 +221,6 @@ var LISTINO=[
   {d:'Mantenimento holding',p:4000,u:'anno',sez:'consulenza'}
  ]}
 ];
-/* sezioni del documento, come nell'accordo economico dello studio */
-var SEZ=[['contabile','Servizi contabili','Tenuta contabilità (ordinaria / semplificata). Registrazione operazioni contabili e adempimenti periodici.'],
- ['fiscale','Adempimenti fiscali','Predisposizione e invio dichiarazioni fiscali.'],
- ['lavoro','Area lavoro','Gestione amministrativa del personale.'],
- ['consulenza','Consulenza',''],
- ['altri','Altri adempimenti','']];
 var PRED={cassa:4,iva:22,acconto:30,rate:'4',metodo:'Addebito diretto SEPA sul conto corrente del Cliente',ritenuta:false,omaggi:''};
 /* ======================================================= */
 
@@ -277,7 +265,7 @@ function filtrati(){var s=$('#f-stato').value,q=$('#f-cerca').value.trim().toLow
   return L.filter(function(x){return(!s||x.stato===s)&&(!q||((x.cliente&&x.cliente.ragione||'')+' '+x.numero+' '+(x.cliente&&x.cliente.referente||'')).toLowerCase().indexOf(q)>=0)})}
 function mostra(){var F=filtrati();
   $('#lista').innerHTML=F.length?F.map(function(x){var c=x.cliente||{},t=x.totali||{};
-    return '<div class="card riga" data-id="'+x.id+'"><span class="stato s-'+esc(x.stato)+'">'+SN[x.stato]+'</span><b>'+esc(x.numero||'')+'</b><span style="flex:1 1 260px"><b>'+esc(c.ragione||'Senza nome')+'</b>'+(c.referente?' · '+esc(c.referente):'')+'</span><span>'+(t.totale!=null?eur(t.totale):'')+'</span><span style="font-size:13px;color:#5E6B85">'+esc(x.creato_da_nome||'')+' · '+dIt((x.creato_il||'').slice(0,10))+'</span></div>'}).join(''):'<p>Nessun preventivo.</p>';
+    return '<div class="card riga" data-id="'+x.id+'"><span class="stato s-'+esc(x.stato)+'">'+SN[x.stato]+'</span>'+(x.firma?'<span class="chip-f">Firmato</span>':'')+'<b>'+esc(x.numero||'')+'</b><span style="flex:1 1 260px"><b>'+esc(c.ragione||'Senza nome')+'</b>'+(c.referente?' · '+esc(c.referente):'')+'</span><span>'+(t.totale!=null?eur(t.totale):'')+'</span><span style="font-size:13px;color:#5E6B85">'+esc(x.creato_da_nome||'')+' · '+dIt((x.creato_il||'').slice(0,10))+'</span></div>'}).join(''):'<p>Nessun preventivo.</p>';
   [].forEach.call(document.querySelectorAll('#lista .riga'),function(el){el.onclick=function(){apri(L.filter(function(x){return x.id===el.dataset.id})[0])}});
 }
 $('#f-stato').onchange=mostra;$('#f-cerca').oninput=mostra;
@@ -297,7 +285,7 @@ function apri(x){P=JSON.parse(JSON.stringify(x));P.condizioni=Object.assign({},P
   [].forEach.call(document.querySelectorAll('[data-c]'),function(el){el.value=(P.cliente||{})[el.dataset.c]||''});
   [].forEach.call(document.querySelectorAll('[data-k]'),function(el){var v=P.condizioni[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v});
   $('#relazione').value=P.relazione||'';$('#elimina').hidden=!P.id||ME.ruolo!=='direzione';$('#duplica').hidden=!P.id;
-  caricaRichieste();disegnaVoci();
+  caricaRichieste();disegnaVoci();statoFirma();
 }
 function leggi(){
   P.cliente={};[].forEach.call(document.querySelectorAll('[data-c]'),function(el){P.cliente[el.dataset.c]=el.value.trim()});
@@ -328,54 +316,37 @@ $('#voci').addEventListener('click',function(e){var b=e.target.closest('[data-x]
 document.querySelector('#v-editor').addEventListener('input',function(e){if(!e.target.closest('#voci'))aggiorna()});
 document.querySelector('#v-editor').addEventListener('change',function(e){if(!e.target.closest('#voci'))aggiorna()});
 
-function conti(p){var c=p.condizioni,imp=0;
-  p.voci.forEach(function(v){if(v.testo==null)imp+=n(v.q)*n(v.p)});
-  var cassa=imp*n(c.cassa)/100,iva=(imp+cassa)*n(c.iva)/100,tot=imp+cassa+iva,rit=c.ritenuta?imp*.2:0,dovuto=tot-rit,acc=dovuto*n(c.acconto)/100,nr=+c.rate||1,rata=(dovuto-acc)/nr;
-  var r=function(x){return Math.round(x*100)/100};
-  return{imponibile:r(imp),cassa:r(cassa),iva:r(iva),totale:r(tot),ritenuta:r(rit),dovuto:r(dovuto),acconto:r(acc),rate:nr,rata:r(rata)};
-}
-var RN={12:'mensili',6:'bimestrali',4:'trimestrali',2:'semestrali',1:''};
+var SEZ=SLDoc.SEZ,conti=SLDoc.conti,RN=SLDoc.RN,documento=SLDoc.documento;
 function aggiorna(){leggi();var t=conti(P),c=P.condizioni;P.totali=t;
   $('#tot').innerHTML='<span>Imponibile</span><b>'+eur(t.imponibile)+'</b><span>Cassa previdenziale '+esc(c.cassa)+'%</span><b>'+eur(t.cassa)+'</b><span>IVA '+esc(c.iva)+'%</span><b>'+eur(t.iva)+'</b><span class="big">Totale</span><b class="big">'+eur(t.totale)+'</b>'+
     (t.ritenuta?'<span>Ritenuta d\'acconto 20%</span><b>-'+eur(t.ritenuta)+'</b><span>Netto da pagare</span><b>'+eur(t.dovuto)+'</b>':'')+
     '<span>Acconto all\'avvio ('+esc(c.acconto)+'%)</span><b>'+eur(t.acconto)+'</b><span>'+(t.rate>1?t.rate+' rate '+RN[t.rate]+' da':'Saldo')+'</span><b>'+eur(t.rata)+'</b>';
-  $('#anteprima').innerHTML=documento(P);
+  $('#anteprima').innerHTML=documento(vedi());
 }
 
-/* --- documento (stesso testo dell'accordo economico dello studio) --- */
-function documento(p,assoluto){var c=p.cliente||{},k=p.condizioni,t=conti(p),img=(assoluto?'https://www.studiolongobardi.it/':'')+'img/carta-intestata.jpg';
-  var h='<div class="doc"><img class="ci" src="'+img+'" alt="Studio Longobardi">';
-  h+='<p style="text-align:right;margin:0">'+(p.numero?'Preventivo n. '+esc(p.numero)+' · ':'')+'Gragnano, '+dIt(k.data)+'</p>';
-  h+='<h1>ALLEGATO A</h1><h2>ACCORDO ECONOMICO – COMPENSI PROFESSIONALI</h2>';
-  h+='<p>Contratto di incarico professionale tra <b>Studio Longobardi</b> (ADVANCE STP S.r.l., P.IVA 08187871218, Via Castellammare 71, 80054 Gragnano NA) e</p>';
-  h+='<p><b>Cliente:</b> '+esc(c.ragione||'________________')+(c.piva?' · P.IVA/CF '+esc(c.piva):'')+(c.indirizzo?' · '+esc(c.indirizzo):'')+(c.referente?'<br><b>Referente:</b> '+esc(c.referente):'')+'</p>';
-  var i=0;
-  SEZ.forEach(function(s){var V=p.voci.filter(function(v){return (v.sez||'altri')===s[0]&&(v.d||'').trim()});if(!V.length)return;i++;
-    h+='<h3>'+i+'. '+esc(s[1])+'</h3>'+(s[2]?'<p>'+esc(s[2])+'</p>':'');
-    h+='<table><thead><tr><th>Prestazione</th><th class="r">Compenso</th></tr></thead><tbody>'+V.map(function(v){
-      var pr=v.testo!=null?esc(v.testo):(v.da?'da ':'')+eur(n(v.p))+(v.u?(v.u==='cad.'?' cad.':' '+({anno:'all\'anno',semestre:'a semestre',mese:'al mese'})[v.u]):'')+(v.testo==null&&n(v.q)!==1?' × '+String(v.q).replace('.',',')+' = '+eur(n(v.q)*n(v.p)):'');
-      return '<tr><td>'+esc(v.d)+'</td><td class="r">'+pr+'</td></tr>'}).join('')+'</tbody></table>';
-  });
-  i++;h+='<h3>'+i+'. Compenso complessivo</h3><table class="riep"><tbody><tr><td>Imponibile</td><td class="r">'+eur(t.imponibile)+'</td></tr><tr><td>Cassa previdenziale '+esc(k.cassa)+'%</td><td class="r">'+eur(t.cassa)+'</td></tr><tr><td>IVA '+esc(k.iva)+'%</td><td class="r">'+eur(t.iva)+'</td></tr><tr class="fin"><td>Totale</td><td class="r">'+eur(t.totale)+'</td></tr>'+(t.ritenuta?'<tr><td>Ritenuta d\'acconto 20%</td><td class="r">-'+eur(t.ritenuta)+'</td></tr><tr class="fin"><td>Netto da pagare</td><td class="r">'+eur(t.dovuto)+'</td></tr>':'')+'</tbody></table>';
-  var om=String(k.omaggi||'').split(/\n/).map(function(x){return x.trim()}).filter(Boolean);
-  if(om.length){i++;h+='<h3>'+i+'. Omaggi dello Studio Longobardi</h3><ul style="margin:0 0 8px;padding-left:20px">'+om.map(function(x){return '<li><b>'+esc(x)+'</b></li>'}).join('')+'</ul>'}
-  i++;h+='<h3>'+i+'. Modalità di pagamento</h3><p>Il pagamento dei compensi professionali avverrà mediante '+esc((k.metodo||'').replace(/^./,function(x){return x.toLowerCase()}))+(t.rate>1?', con periodicità '+({12:'mensile',6:'bimestrale',4:'trimestrale',2:'semestrale'})[t.rate]:', in unica soluzione')+'.</p>';
-  if(n(k.acconto)>0)h+='<p>È inoltre previsto, all\'avvio della collaborazione'+(k.dal?' ('+dIt(k.dal)+')':'')+', il versamento di un acconto pari al <b>'+esc(k.acconto)+'%</b> dell\'importo complessivo concordato ('+eur(t.acconto)+'). Il restante importo sarà corrisposto '+(t.rate>1?'in '+t.rate+' rate '+RN[t.rate]+' da '+eur(t.rata):'in unica soluzione ('+eur(t.rata)+')')+' secondo le modalità sopra indicate.</p>';
-  h+='<p>Il Cliente si impegna a garantire la disponibilità delle somme necessarie sul conto corrente alla data prevista per l\'addebito.</p>';
-  i++;h+='<h3>'+i+'. Attività straordinarie</h3><p>Le attività straordinarie non comprese nel presente allegato economico saranno oggetto di <b>separato incarico e compenso</b>, da concordare tra le parti.</p>';
-  i++;h+='<h3>'+i+'. Revisione del compenso</h3><p>Il compenso potrà essere oggetto di revisione in caso di:</p><ul style="margin:0 0 8px;padding-left:20px"><li>aumento del volume delle operazioni contabili</li><li>incremento del numero dei dipendenti</li><li>ampliamento dell\'attività del Cliente</li><li>introduzione di nuovi adempimenti normativi</li></ul><p>come previsto dal contratto professionale.</p>';
-  if(k.dal||k.al)h+='<h3>Durata e validità del mandato</h3><p><b>Dal '+dIt(k.dal)+' al '+dIt(k.al)+'.</b></p>';
-  h+='<div class="firme"><div>Il Cliente<span></span></div><div>Studio Longobardi<span></span></div></div>';
-  h+='<div class="pie">Studio Longobardi · ADVANCE STP S.r.l. · Via Castellammare 71, 80054 Gragnano (NA) · P.IVA 08187871218 · Tel. 081 801 1388 · info@studiolongobardi.it</div>';
-  if((p.relazione||'').trim()){
-    h+='<div class="rel"><img class="ci" src="'+img+'" alt=""><h2 style="margin-top:12px">RELAZIONE</h2>'+(c.ragione?'<p style="text-align:center;margin-top:-10px">per '+esc(c.ragione)+'</p>':'')+
-      p.relazione.split(/\n{2,}/).map(function(par){return '<p>'+esc(par).replace(/\n/g,'<br>')+'</p>'}).join('')+'<div class="pie">Studio Longobardi · ADVANCE STP S.r.l. · Via Castellammare 71, 80054 Gragnano (NA) · P.IVA 08187871218</div></div>';
-  }
-  return h+'</div>';
+/* --- firma del cliente --- */
+function vedi(){return P.firma&&P.firma.documento?Object.assign({},P.firma.documento,{firma:P.firma}):P}
+function linkFirma(){return P.token?location.origin+'/firma?t='+P.token:''}
+function statoFirma(){var f=P.firma;
+  $('#firmato').hidden=!f;$('#da-inviare').hidden=!!f;$('#salva').hidden=!!f;$('#invio-msg').textContent='';
+  if(f)$('#firmato').innerHTML='<b style="color:#2E7D55">Firmato</b> da '+SLDoc.esc(f.nome)+' il '+SLDoc.esc(new Date(f.data).toLocaleString('it-IT',{timeZone:'Europe/Rome'}))+' con codice OTP inviato a '+SLDoc.esc(f.email)+'. Il documento firmato non si può più modificare: per cambiarlo usa "Duplica".<br><a href="'+SLDoc.esc(linkFirma())+'" target="_blank" rel="noopener">Apri il documento firmato</a>';
+  $('#copia-link').hidden=!P.token;$('#invia').textContent=P.token?'Invia di nuovo al cliente':'Invia al cliente per la firma';
 }
+$('#invia').onclick=function(){leggi();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((P.cliente||{}).email||'')){$('#invio-msg').textContent='Scrivi prima l\'email del cliente.';return}
+  if(!P.voci.length){$('#invio-msg').textContent='Aggiungi almeno una prestazione.';return}
+  $('#invio-msg').textContent='Invio in corso…';
+  salva().then(function(){return token()}).then(function(t){return fetch('/api/preventivo-invia',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({id:P.id})})})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Invio non riuscito');return j})})
+  .then(function(j){P.token=j.token;P.stato='inviato';$('#e-stato').value='inviato';statoFirma();
+    $('#invio-msg').textContent=j.email?'Email inviata a '+P.cliente.email+' (copia allo studio). Puoi anche mandare il link su WhatsApp con "Copia il link di firma".':'Il link è pronto ma l\'email non è partita (controlla SMTP_USER e SMTP_PASS su Vercel): copialo e mandalo al cliente.'})
+  .catch(function(e){if(e&&e.message)$('#invio-msg').textContent=e.message});
+};
+$('#copia-link').onclick=function(){var l=linkFirma();if(!l)return;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){$('#invio-msg').textContent='Link copiato: '+l},function(){window.prompt('Copia il link di firma:',l)})};
 
 /* --- salva, PDF, Word --- */
 function salva(){leggi();aggiorna();$('#e-msg').textContent='Salvataggio…';
+  if(P.firma)return Promise.reject(new Error('Documento già firmato: non si modifica.'));
   var b={stato:P.stato,cliente:P.cliente,voci:P.voci,condizioni:P.condizioni,relazione:P.relazione,totali:P.totali};
   var q=P.id?api('preventivi?id=eq.'+P.id,{method:'PATCH',body:b,prefer:'return=representation'}):api('preventivi',{method:'POST',body:b,prefer:'return=representation'});
   return q.then(function(r){var x=r&&r[0];if(x){P.id=x.id;P.numero=x.numero;$('#e-num').textContent='Preventivo '+x.numero;$('#duplica').hidden=false;$('#elimina').hidden=ME.ruolo!=='direzione'}$('#e-msg').textContent='Salvato.';aggiorna();return x})
@@ -383,14 +354,13 @@ function salva(){leggi();aggiorna();$('#e-msg').textContent='Salvataggio…';
 }
 $('#salva').onclick=function(){salva().catch(function(){})};
 function nomeFile(ext){return 'Preventivo '+(P.numero||'').replace('/','-')+' '+((P.cliente&&P.cliente.ragione)||'').replace(/[^\w\- àèéìòù]/gi,'').trim()+'.'+ext}
-$('#pdf').onclick=function(){salva().then(function(){var t=document.title;$('#stampa').innerHTML=documento(P);document.title=nomeFile('pdf').replace(/\.pdf$/,'');
+$('#pdf').onclick=function(){(P.firma?Promise.resolve():salva()).then(function(){var t=document.title;$('#stampa').innerHTML=documento(vedi());document.title=nomeFile('pdf').replace(/\.pdf$/,'');
   var imgs=[].slice.call(document.querySelectorAll('#stampa img'));Promise.all(imgs.map(function(im){return im.complete?0:new Promise(function(ok){im.onload=im.onerror=ok})})).then(function(){window.print();document.title=t})}).catch(function(){})};
-$('#word').onclick=function(){salva().then(function(){
-  var css=[].slice.call(document.querySelectorAll('style')).map(function(s){return s.textContent}).join('').split('/* ---- documento')[1]||'';
-  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:21cm 29.7cm;margin:1.5cm 1.8cm}body{font-family:Calibri,Arial,sans-serif}/* ---- documento'+css.split('#stampa{display:none}')[0]+'.doc .ci{width:100%;margin:0 0 10px}.doc{padding:0}</style></head><body>'+documento(P,true)+'</body></html>';
+$('#word').onclick=function(){(P.firma?Promise.resolve():salva()).then(function(){
+  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:21cm 29.7cm;margin:1.5cm 1.8cm}body{font-family:Calibri,Arial,sans-serif}'+SLDoc.CSS+'.doc .ci{width:100%;margin:0 0 10px}.doc{padding:0}</style></head><body>'+documento(vedi(),true)+'</body></html>';
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿',html],{type:'application/msword'}));a.download=nomeFile('doc');a.click();
 }).catch(function(){})};
-$('#duplica').onclick=function(){leggi();var x=JSON.parse(JSON.stringify(P));x.id=null;x.numero=null;x.stato='bozza';x.condizioni.data=oggi();apri(x);$('#e-msg').textContent='Copia: ricordati di salvare.'};
+$('#duplica').onclick=function(){leggi();var x=JSON.parse(JSON.stringify(P));x.id=null;x.numero=null;x.stato='bozza';x.firma=null;x.token=null;x.condizioni.data=oggi();apri(x);$('#e-msg').textContent='Copia: ricordati di salvare.'};
 $('#elimina').onclick=function(){if(!P.id||!window.confirm('Eliminare definitivamente il preventivo '+P.numero+'?'))return;
   api('preventivi?id=eq.'+P.id,{method:'DELETE'}).then(elenco).catch(function(e){$('#e-msg').textContent=e.message})};
 
