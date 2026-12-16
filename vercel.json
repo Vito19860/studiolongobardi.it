@@ -96,6 +96,9 @@
     },
     "api/sitemap.js": {
       "includeFiles": "api/_modelli/**"
+    },
+    "api/firma.js": {
+      "includeFiles": "testi-contratto.json"
     }
   },
   "redirects": [

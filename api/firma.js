@@ -6,6 +6,8 @@
 // e conserva una copia del documento così com'era al momento della firma.
 
 import { createHash, createHmac, randomInt, timingSafeEqual } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { body, clip, config, db } from "./_lib.js";
 import { casellaStudio, copieStudio, corpoEmail, escHtml, inviaEmail } from "./_email.js";
 
@@ -28,6 +30,9 @@ async function trova(t) {
   return r.ok && r.data && r.data[0];
 }
 const documento = (p) => ({ numero: p.numero, cliente: p.cliente, voci: p.voci, condizioni: p.condizioni, relazione: p.relazione, totali: p.totali, ...(p.scade_il ? { scadenza: p.scade_il } : {}) });
+// condizioni del contratto e versione dell'informativa privacy in vigore (testi-contratto.json)
+let TESTI;
+const testi = async () => (TESTI ??= JSON.parse(await readFile(path.join(process.cwd(), "testi-contratto.json"), "utf8")));
 const scaduto = (p) => !p.firma && p.scade_il && new Date(p.scade_il).getTime() < Date.now();
 const msgScaduto = (p) => `Questa offerta è scaduta il ${new Date(p.scade_il).toLocaleDateString("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric" })}. Contatta lo studio allo 081 801 1388 per riceverne una aggiornata.`;
 
@@ -86,6 +91,10 @@ export default async function handler(req, res) {
     const codice = String(b.otp || "").replace(/\D/g, "");
     if (!nome) return res.status(400).json({ error: "Scrivi nome e cognome di chi firma." });
     if (b.accetto !== true) return res.status(400).json({ error: "Spunta la casella di accettazione." });
+    const T = await testi();
+    if (b.privacy !== true) return res.status(400).json({ error: "Spunta la casella dell'informativa privacy." });
+    if (b.clausole !== true) return res.status(400).json({ error: "Spunta la casella di approvazione specifica delle clausole." });
+    if (b.versione !== T.versione) return res.status(409).json({ error: "Le condizioni del contratto sono state aggiornate: ricarica la pagina e rileggile prima di firmare." });
     if (!p.otp_hash || !p.otp_scade) return res.status(400).json({ error: "Chiedi prima il codice." });
     if (new Date(p.otp_scade).getTime() < Date.now()) return res.status(400).json({ error: "Il codice è scaduto: chiedine uno nuovo." });
     if ((p.otp_tentativi || 0) >= TENTATIVI) return res.status(429).json({ error: "Troppi tentativi: chiedi un nuovo codice." });
@@ -94,10 +103,13 @@ export default async function handler(req, res) {
       await db(`preventivi?id=eq.${p.id}`, { method: "PATCH", prefer: "return=minimal", body: { otp_tentativi: (p.otp_tentativi || 0) + 1 } });
       return res.status(400).json({ error: `Codice non corretto. Tentativi rimasti: ${Math.max(0, TENTATIVI - (p.otp_tentativi || 0) - 1)}.` });
     }
-    const doc = documento(p);
+    const doc = { ...documento(p), testi: T }; // il testo delle condizioni accettato resta legato alla firma
+    const adesso = new Date().toISOString();
     const firma = {
-      nome, email, metodo: "Codice OTP inviato via email", data: new Date().toISOString(),
+      nome, email, metodo: "Codice OTP inviato via email", data: adesso,
       ip: ip(req), browser: clip(String(req.headers["user-agent"] || ""), 300),
+      privacy_letta: { versione: T.privacy.versione, data: adesso },
+      clausole_approvate: T.clausole.map((x) => `art. ${x.art} – ${x.t}`),
       hash: createHash("sha256").update(stabile(doc)).digest("hex"), documento: doc,
     };
     const up = await db(`preventivi?id=eq.${p.id}&firma=is.null`, { method: "PATCH", prefer: "return=representation", body: {
