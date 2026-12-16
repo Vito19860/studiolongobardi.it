@@ -20,11 +20,16 @@ const stabile = (v) => Array.isArray(v) ? "[" + v.map(stabile).join(",") + "]"
 const mascheraEmail = (e) => String(e || "").replace(/^(.)(.*)(.@.*)$/, (_, a, b, c) => a + "*".repeat(Math.min(b.length, 6)) + c);
 const ip = (req) => String(req.headers["x-forwarded-for"] || req.headers["x-real-ip"] || "").split(",")[0].trim();
 
+const CAMPI = "id,numero,stato,cliente,voci,condizioni,relazione,totali,firma,otp_hash,otp_scade,otp_tentativi,otp_inviati,otp_ultimo";
 async function trova(t) {
-  const r = await db(`preventivi?token=eq.${encodeURIComponent(t)}&select=id,numero,stato,cliente,voci,condizioni,relazione,totali,firma,otp_hash,otp_scade,otp_tentativi,otp_inviati,otp_ultimo`);
+  let r = await db(`preventivi?token=eq.${encodeURIComponent(t)}&select=${CAMPI},scade_il`);
+  // database non ancora aggiornato (manca la colonna scade_il): funziona senza scadenza
+  if (!r.ok && /scade_il/.test(r.text || "")) r = await db(`preventivi?token=eq.${encodeURIComponent(t)}&select=${CAMPI}`);
   return r.ok && r.data && r.data[0];
 }
-const documento = (p) => ({ numero: p.numero, cliente: p.cliente, voci: p.voci, condizioni: p.condizioni, relazione: p.relazione, totali: p.totali });
+const documento = (p) => ({ numero: p.numero, cliente: p.cliente, voci: p.voci, condizioni: p.condizioni, relazione: p.relazione, totali: p.totali, ...(p.scade_il ? { scadenza: p.scade_il } : {}) });
+const scaduto = (p) => !p.firma && p.scade_il && new Date(p.scade_il).getTime() < Date.now();
+const msgScaduto = (p) => `Questa offerta è scaduta il ${new Date(p.scade_il).toLocaleDateString("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric" })}. Contatta lo studio allo 081 801 1388 per riceverne una aggiornata.`;
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -37,6 +42,7 @@ export default async function handler(req, res) {
     if (!p) return res.status(404).json({ error: "Link non valido o scaduto. Contatta lo studio allo 081 801 1388." });
     if (p.firma) return res.status(200).json({ firmato: true, documento: p.firma.documento, firma: { ...p.firma, documento: undefined } });
     if (p.stato === "rifiutato") return res.status(410).json({ error: "Questo preventivo non è più valido. Contatta lo studio allo 081 801 1388." });
+    if (scaduto(p)) return res.status(410).json({ error: msgScaduto(p) });
     const c = p.cliente || {};
     return res.status(200).json({ firmato: false, documento: documento(p), referente: c.referente || "", email: mascheraEmail(c.email) });
   }
@@ -47,6 +53,7 @@ export default async function handler(req, res) {
   const p = tokenOk(t) && await trova(t);
   if (!p) return res.status(404).json({ error: "Link non valido o scaduto." });
   if (p.firma) return res.status(409).json({ error: "Il preventivo è già stato firmato." });
+  if (scaduto(p)) return res.status(410).json({ error: msgScaduto(p) });
   const email = String((p.cliente || {}).email || "").trim().toLowerCase();
   if (!email) return res.status(400).json({ error: "Nel preventivo manca la tua email: contatta lo studio." });
 

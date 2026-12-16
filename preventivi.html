@@ -141,7 +141,7 @@ table.voci td.t{text-align:right;white-space:nowrap;font-weight:600;padding-top:
           <label>IVA %<input data-k="iva" inputmode="decimal"></label>
           <label>Acconto all'avvio %<input data-k="acconto" inputmode="decimal"></label>
           <label>Rate del saldo<select data-k="rate"><option value="12">Mensili</option><option value="6">Bimestrali</option><option value="4">Trimestrali</option><option value="2">Semestrali</option><option value="1">Unica soluzione</option></select></label>
-          <label style="grid-column:span 2">Modalità di pagamento<input data-k="metodo"></label>
+          <label style="grid-column:span 2">Modalità di pagamento<select data-k="pagamento"><option value="bonifico">Bonifico bancario (IBAN dello studio)</option><option value="sepa">Addebito diretto SEPA</option></select></label>
           <label>Data del documento<input data-k="data" type="date"></label>
           <label>Mandato dal<input data-k="dal" type="date"></label>
           <label>al<input data-k="al" type="date"></label>
@@ -158,6 +158,10 @@ table.voci td.t{text-align:right;white-space:nowrap;font-weight:600;padding-top:
         <label>Testo della relazione per il cliente (facoltativo: se è vuoto non viene stampata)<textarea id="relazione" style="min-height:220px" placeholder="Analisi della situazione, obiettivi, cosa faremo e da cosa partiamo…"></textarea></label>
       </div>
 
+      <div class="card sez aiuto" id="blocco" hidden style="border-left:4px solid #C9A35B">
+        <p id="blocco-txt" style="margin:0 0 10px;font-size:14px;color:#3A4762"></p>
+        <button class="btn line" type="button" id="sblocca" hidden>Sblocca per modifica</button>
+      </div>
       <div class="card sez" id="invio-box">
         <h3>Firma del cliente</h3>
         <div id="firmato" class="aiuto" hidden></div>
@@ -221,7 +225,8 @@ var LISTINO=[
   {d:'Mantenimento holding',p:4000,u:'anno',sez:'consulenza'}
  ]}
 ];
-var PRED={cassa:4,iva:22,acconto:30,rate:'4',metodo:'Addebito diretto SEPA sul conto corrente del Cliente',ritenuta:false,omaggi:''};
+var PRED={cassa:4,iva:22,acconto:30,rate:'4',pagamento:'bonifico',ritenuta:false,omaggi:''};
+var SBLOCCO='vito@studiolongobardi.it'; /* solo questo account può sbloccare un preventivo inviato */
 /* ======================================================= */
 
 var CFG=null,S=null,ME=null,L=[],P=null,RICH=null;
@@ -249,9 +254,9 @@ function api(path,opt){opt=opt||{};
 fetch('/api/config').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
   CFG=c;try{S=JSON.parse(sessionStorage.getItem('sl_staff'))}catch(e){S=null}
   if(!S){vista('v-entra');return}
-  return token().then(function(t){return auth('user',null,t)}).then(function(u){return api('staff?user_id=eq.'+u.id+'&select=*')}).then(function(r){
+  var EM='';return token().then(function(t){return auth('user',null,t)}).then(function(u){EM=(u.email||'').toLowerCase();return api('staff?user_id=eq.'+u.id+'&select=*')}).then(function(r){
     if(!r||!r.length||!r[0].attivo){vista('v-entra');return}
-    ME=r[0];$('#chi').textContent=ME.nome;elenco();
+    ME=r[0];ME.email=EM;$('#chi').textContent=ME.nome;elenco();
   });
 }).catch(function(){vista('v-entra')});
 
@@ -261,11 +266,13 @@ function elenco(){vista('v-elenco');$('#lista').innerHTML='<p>Caricamento…</p>
   api('preventivi?select=*&order=creato_il.desc&limit=2000').then(function(r){L=r||[];mostra()}).catch(function(e){
     $('#lista').innerHTML=/preventivi/.test(e.message)?'<p style="color:#A33A35">La tabella dei preventivi non c\'è ancora: esegui una volta il file <b>supabase/preventivi.sql</b> nel SQL Editor di Supabase.</p>':esc(e.message)});
 }
+function scaduto(x){return !x.firma&&x.token&&x.scade_il&&new Date(x.scade_il).getTime()<Date.now()}
+function bloccato(){return !!(P&&P.id&&P.token&&!P.firma)}
 function filtrati(){var s=$('#f-stato').value,q=$('#f-cerca').value.trim().toLowerCase();
   return L.filter(function(x){return(!s||x.stato===s)&&(!q||((x.cliente&&x.cliente.ragione||'')+' '+x.numero+' '+(x.cliente&&x.cliente.referente||'')).toLowerCase().indexOf(q)>=0)})}
 function mostra(){var F=filtrati();
   $('#lista').innerHTML=F.length?F.map(function(x){var c=x.cliente||{},t=x.totali||{};
-    return '<div class="card riga" data-id="'+x.id+'"><span class="stato s-'+esc(x.stato)+'">'+SN[x.stato]+'</span>'+(x.firma?'<span class="chip-f">Firmato</span>':'')+'<b>'+esc(x.numero||'')+'</b><span style="flex:1 1 260px"><b>'+esc(c.ragione||'Senza nome')+'</b>'+(c.referente?' · '+esc(c.referente):'')+'</span><span>'+(t.totale!=null?eur(t.totale):'')+'</span><span style="font-size:13px;color:#5E6B85">'+esc(x.creato_da_nome||'')+' · '+dIt((x.creato_il||'').slice(0,10))+'</span></div>'}).join(''):'<p>Nessun preventivo.</p>';
+    return '<div class="card riga" data-id="'+x.id+'"><span class="stato s-'+esc(x.stato)+'">'+SN[x.stato]+'</span>'+(x.firma?'<span class="chip-f">Firmato</span>':scaduto(x)?'<span class="chip-f" style="background:#FBEDEC;color:#A33A35">Scaduto</span>':'')+'<b>'+esc(x.numero||'')+'</b><span style="flex:1 1 260px"><b>'+esc(c.ragione||'Senza nome')+'</b>'+(c.referente?' · '+esc(c.referente):'')+'</span><span>'+(t.totale!=null?eur(t.totale):'')+'</span><span style="font-size:13px;color:#5E6B85">'+esc(x.creato_da_nome||'')+' · '+dIt((x.creato_il||'').slice(0,10))+'</span></div>'}).join(''):'<p>Nessun preventivo.</p>';
   [].forEach.call(document.querySelectorAll('#lista .riga'),function(el){el.onclick=function(){apri(L.filter(function(x){return x.id===el.dataset.id})[0])}});
 }
 $('#f-stato').onchange=mostra;$('#f-cerca').oninput=mostra;
@@ -280,7 +287,7 @@ function nuovoP(){var a=new Date().getFullYear()+1;
   return{id:null,stato:'bozza',cliente:{},voci:[],relazione:'',condizioni:Object.assign({},PRED,{data:oggi(),dal:a+'-01-01',al:a+'-12-31'})}}
 $('#nuovo').onclick=function(){apri(nuovoP())};
 $('#indietro').onclick=elenco;
-function apri(x){P=JSON.parse(JSON.stringify(x));P.condizioni=Object.assign({},PRED,P.condizioni||{});
+function apri(x){P=JSON.parse(JSON.stringify(x));var c0=P.condizioni||{};if(c0.metodo&&!c0.pagamento)c0.pagamento=/bonifico/i.test(c0.metodo)?'bonifico':'sepa';P.condizioni=Object.assign({},PRED,c0);
   vista('v-editor');$('#e-msg').textContent='';$('#e-num').textContent=P.numero?'Preventivo '+P.numero:'Nuovo preventivo';$('#e-stato').value=P.stato;
   [].forEach.call(document.querySelectorAll('[data-c]'),function(el){el.value=(P.cliente||{})[el.dataset.c]||''});
   [].forEach.call(document.querySelectorAll('[data-k]'),function(el){var v=P.condizioni[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v});
@@ -327,8 +334,19 @@ function aggiorna(){leggi();var t=conti(P),c=P.condizioni;P.totali=t;
 /* --- firma del cliente --- */
 function vedi(){return P.firma&&P.firma.documento?Object.assign({},P.firma.documento,{firma:P.firma}):P}
 function linkFirma(){return P.token?location.origin+'/firma?t='+P.token:''}
-function statoFirma(){var f=P.firma;
-  $('#firmato').hidden=!f;$('#da-inviare').hidden=!!f;$('#salva').hidden=!!f;$('#invio-msg').textContent='';
+function blocca(on){
+  [].forEach.call(document.querySelectorAll('#v-editor .card.sez:not(#invio-box):not(.azioni):not(#blocco) input, #v-editor .card.sez:not(#invio-box):not(.azioni):not(#blocco) select, #v-editor .card.sez:not(#invio-box):not(.azioni):not(#blocco) textarea, #v-editor .card.sez:not(#invio-box):not(.azioni):not(#blocco) button'),function(el){el.disabled=on});
+  $('#v-editor').classList.toggle('bloccato',on);
+}
+function statoFirma(){var f=P.firma,b=bloccato();
+  blocca(!!f||b);
+  $('#blocco').hidden=!b;
+  if(b){var sc=P.scade_il?new Date(P.scade_il):null;
+    $('#blocco-txt').innerHTML='<b>Preventivo inviato'+(P.inviato_il?' il '+SLDoc.esc(new Date(P.inviato_il).toLocaleDateString('it-IT',{timeZone:'Europe/Rome'})):'')+': non si può modificare.</b>'+
+      (sc?' Offerta valida fino al '+SLDoc.esc(sc.toLocaleDateString('it-IT',{timeZone:'Europe/Rome'}))+(sc.getTime()<Date.now()?' <b style="color:#A33A35">(scaduta: con "Invia di nuovo al cliente" riparte per altri 15 giorni)</b>':'')+'.':'')+
+      ' Per cambiarlo serve lo sblocco di Vito Longobardi: il link già inviato al cliente smette di funzionare e il preventivo va inviato di nuovo.';
+    $('#sblocca').hidden=ME.email!==SBLOCCO;}
+  $('#firmato').hidden=!f;$('#da-inviare').hidden=!!f;$('#salva').hidden=!!f||b;$('#invio-msg').textContent='';
   if(f)$('#firmato').innerHTML='<b style="color:#2E7D55">Firmato</b> da '+SLDoc.esc(f.nome)+' il '+SLDoc.esc(new Date(f.data).toLocaleString('it-IT',{timeZone:'Europe/Rome'}))+' con codice OTP inviato a '+SLDoc.esc(f.email)+'. Il documento firmato non si può più modificare: per cambiarlo usa "Duplica".<br><a href="'+SLDoc.esc(linkFirma())+'" target="_blank" rel="noopener">Apri il documento firmato</a>';
   $('#copia-link').hidden=!P.token;$('#invia').textContent=P.token?'Invia di nuovo al cliente':'Invia al cliente per la firma';
 }
@@ -336,17 +354,26 @@ $('#invia').onclick=function(){leggi();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((P.cliente||{}).email||'')){$('#invio-msg').textContent='Scrivi prima l\'email del cliente.';return}
   if(!P.voci.length){$('#invio-msg').textContent='Aggiungi almeno una prestazione.';return}
   $('#invio-msg').textContent='Invio in corso…';
-  salva().then(function(){return token()}).then(function(t){return fetch('/api/preventivo-invia',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({id:P.id})})})
+  (bloccato()?Promise.resolve():salva()).then(function(){return token()}).then(function(t){return fetch('/api/preventivo-invia',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({id:P.id})})})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Invio non riuscito');return j})})
-  .then(function(j){P.token=j.token;P.stato='inviato';$('#e-stato').value='inviato';statoFirma();
+  .then(function(j){P.token=j.token;P.stato='inviato';P.scade_il=j.scade_il||P.scade_il;P.inviato_il=P.inviato_il||new Date().toISOString();$('#e-stato').value='inviato';statoFirma();aggiorna();
     $('#invio-msg').textContent=j.email?'Email inviata a '+P.cliente.email+' (copia allo studio). Puoi anche mandare il link su WhatsApp con "Copia il link di firma".':'Il link è pronto ma l\'email non è partita (controlla SMTP_USER e SMTP_PASS su Vercel): copialo e mandalo al cliente.'})
   .catch(function(e){if(e&&e.message)$('#invio-msg').textContent=e.message});
 };
+$('#e-stato').addEventListener('change',function(){if(!bloccato()&&!P.firma)return;
+  if(P.firma){$('#e-stato').value=P.stato;return}
+  var v=$('#e-stato').value;api('preventivi?id=eq.'+P.id,{method:'PATCH',body:{stato:v},prefer:'return=minimal'}).then(function(){P.stato=v;$('#e-msg').textContent='Stato aggiornato.'}).catch(function(e){$('#e-stato').value=P.stato;$('#e-msg').textContent=e.message})});
+$('#sblocca').onclick=function(){
+  if(!window.confirm('Sbloccare il preventivo '+P.numero+'?\n\nIl link già inviato al cliente smette di funzionare. Dopo le modifiche il preventivo va inviato di nuovo.'))return;
+  api('preventivi?id=eq.'+P.id,{method:'PATCH',body:{token:null},prefer:'return=representation'}).then(function(r){var x=r&&r[0];if(!x)throw new Error('Sblocco non riuscito');
+    var i=L.map(function(y){return y.id}).indexOf(x.id);if(i>=0)L[i]=x;apri(x);$('#e-msg').textContent='Sbloccato: ora puoi modificarlo. Poi salvalo e invialo di nuovo al cliente.'})
+  .catch(function(e){$('#e-msg').textContent=/sbloccare|Vito/.test(e.message)?'Solo Vito Longobardi può sbloccare un preventivo inviato.':e.message})};
 $('#copia-link').onclick=function(){var l=linkFirma();if(!l)return;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(function(){$('#invio-msg').textContent='Link copiato: '+l},function(){window.prompt('Copia il link di firma:',l)})};
 
 /* --- salva, PDF, Word --- */
 function salva(){leggi();aggiorna();$('#e-msg').textContent='Salvataggio…';
   if(P.firma)return Promise.reject(new Error('Documento già firmato: non si modifica.'));
+  if(bloccato()){$('#e-msg').textContent='Preventivo inviato: per modificarlo serve lo sblocco di Vito.';return Promise.reject(new Error('bloccato'))}
   var b={stato:P.stato,cliente:P.cliente,voci:P.voci,condizioni:P.condizioni,relazione:P.relazione,totali:P.totali};
   var q=P.id?api('preventivi?id=eq.'+P.id,{method:'PATCH',body:b,prefer:'return=representation'}):api('preventivi',{method:'POST',body:b,prefer:'return=representation'});
   return q.then(function(r){var x=r&&r[0];if(x){P.id=x.id;P.numero=x.numero;$('#e-num').textContent='Preventivo '+x.numero;$('#duplica').hidden=false;$('#elimina').hidden=ME.ruolo!=='direzione'}$('#e-msg').textContent='Salvato.';aggiorna();return x})
@@ -354,13 +381,13 @@ function salva(){leggi();aggiorna();$('#e-msg').textContent='Salvataggio…';
 }
 $('#salva').onclick=function(){salva().catch(function(){})};
 function nomeFile(ext){return 'Preventivo '+(P.numero||'').replace('/','-')+' '+((P.cliente&&P.cliente.ragione)||'').replace(/[^\w\- àèéìòù]/gi,'').trim()+'.'+ext}
-$('#pdf').onclick=function(){(P.firma?Promise.resolve():salva()).then(function(){var t=document.title;$('#stampa').innerHTML=documento(vedi());document.title=nomeFile('pdf').replace(/\.pdf$/,'');
+$('#pdf').onclick=function(){(P.firma||bloccato()?Promise.resolve():salva()).then(function(){var t=document.title;$('#stampa').innerHTML=documento(vedi());document.title=nomeFile('pdf').replace(/\.pdf$/,'');
   var imgs=[].slice.call(document.querySelectorAll('#stampa img'));Promise.all(imgs.map(function(im){return im.complete?0:new Promise(function(ok){im.onload=im.onerror=ok})})).then(function(){window.print();document.title=t})}).catch(function(){})};
-$('#word').onclick=function(){(P.firma?Promise.resolve():salva()).then(function(){
+$('#word').onclick=function(){(P.firma||bloccato()?Promise.resolve():salva()).then(function(){
   var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page{size:21cm 29.7cm;margin:1.5cm 1.8cm}body{font-family:Calibri,Arial,sans-serif}'+SLDoc.CSS+'.doc .ci{width:100%;margin:0 0 10px}.doc{padding:0}</style></head><body>'+documento(vedi(),true)+'</body></html>';
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿',html],{type:'application/msword'}));a.download=nomeFile('doc');a.click();
 }).catch(function(){})};
-$('#duplica').onclick=function(){leggi();var x=JSON.parse(JSON.stringify(P));x.id=null;x.numero=null;x.stato='bozza';x.firma=null;x.token=null;x.condizioni.data=oggi();apri(x);$('#e-msg').textContent='Copia: ricordati di salvare.'};
+$('#duplica').onclick=function(){leggi();var x=JSON.parse(JSON.stringify(P));x.id=null;x.numero=null;x.stato='bozza';x.firma=null;x.token=null;x.scade_il=null;x.inviato_il=null;x.sbloccato_il=null;x.sbloccato_da=null;x.condizioni.data=oggi();apri(x);$('#e-msg').textContent='Copia: ricordati di salvare.'};
 $('#elimina').onclick=function(){if(!P.id||!window.confirm('Eliminare definitivamente il preventivo '+P.numero+'?'))return;
   api('preventivi?id=eq.'+P.id,{method:'DELETE'}).then(elenco).catch(function(e){$('#e-msg').textContent=e.message})};
 
