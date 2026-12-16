@@ -636,7 +636,7 @@
     ],
     [
      "p",
-     "Le attività professionali potranno riprendere esclusivamente a seguito della regolarizzazione delle condizioni che hanno determinato la sospensione, ivi incluso l’integrale pagamento delle somme"
+     "Le attività professionali potranno riprendere esclusivamente a seguito della regolarizzazione delle condizioni che hanno determinato la sospensione, ivi incluso l’integrale pagamento delle somme dovute."
     ]
    ]
   },
@@ -853,6 +853,10 @@
  ],
  "clausole": [
   {
+   "art": 6,
+   "t": "Obblighi e responsabilità del Cliente (esonero di responsabilità dello Studio)"
+  },
+  {
    "art": 9,
    "t": "Revisione e aggiornamento dei compensi"
   },
@@ -871,6 +875,10 @@
   {
    "art": 14,
    "t": "Foro competente"
+  },
+  {
+   "art": 15,
+   "t": "Tutela del personale e del know-how dello Studio (divieto di assunzione e penale)"
   }
  ],
  "chiusura": "L’accordo economico è stabilito dall’«ALLEGATO A» del presente contratto.",
