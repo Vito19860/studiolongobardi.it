@@ -7,7 +7,7 @@
 
 import { createHash, createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { body, clip, config, db } from "./_lib.js";
-import { casellaStudio, corpoEmail, escHtml, inviaEmail } from "./_email.js";
+import { casellaStudio, copieStudio, corpoEmail, escHtml, inviaEmail } from "./_email.js";
 
 const SITO = "https://www.studiolongobardi.it";
 const MINUTI = 10, TENTATIVI = 5, INVII_MAX = 8;
@@ -108,7 +108,7 @@ export default async function handler(req, res) {
     const link = `${SITO}/firma?t=${t}`;
     const quando = new Date(firma.data).toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "long", timeStyle: "short" });
     await inviaEmail({
-      to: email, bcc: casellaStudio(), replyTo: casellaStudio(),
+      to: email, bcc: copieStudio(), replyTo: casellaStudio(),
       subject: `Preventivo n. ${p.numero} firmato · Studio Longobardi`,
       html: corpoEmail("Grazie, il preventivo è firmato", [
         `Il preventivo n. ${escHtml(p.numero)}${p.cliente?.ragione ? ` per <b>${escHtml(p.cliente.ragione)}</b>` : ""} è stato firmato da <b>${escHtml(nome)}</b> il ${escHtml(quando)}.`,

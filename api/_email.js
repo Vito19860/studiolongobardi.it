@@ -3,6 +3,10 @@
 
 export const casellaStudio = () => (process.env.SMTP_USER || "").trim();
 
+// copie nascoste di preventivi inviati e firmati: casella dello studio + amministrazione (archivio, stampa, numerazione)
+export const AMMINISTRAZIONE = ["valeria@studiolongobardi.it", "maria@studiolongobardi.it"];
+export const copieStudio = () => [casellaStudio(), ...AMMINISTRAZIONE].filter(Boolean);
+
 export async function inviaEmail({ to, bcc, subject, html, text, replyTo }) {
   const user = casellaStudio();
   const pass = process.env.SMTP_PASS || "";

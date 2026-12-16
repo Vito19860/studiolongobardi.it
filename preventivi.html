@@ -267,6 +267,8 @@ function elenco(){vista('v-elenco');$('#lista').innerHTML='<p>Caricamento…</p>
     $('#lista').innerHTML=/preventivi/.test(e.message)?'<p style="color:#A33A35">La tabella dei preventivi non c\'è ancora: esegui una volta il file <b>supabase/preventivi.sql</b> nel SQL Editor di Supabase.</p>':esc(e.message)});
 }
 function scaduto(x){return !x.firma&&x.token&&x.scade_il&&new Date(x.scade_il).getTime()<Date.now()}
+/* elimina: la direzione come prima; la segreteria (Rita) solo le bozze mai inviate */
+function puoEliminare(){return !!(P&&P.id&&(ME.ruolo==='direzione'||(ME.ruolo==='segreteria'&&!P.token&&!P.firma&&P.stato==='bozza')))}
 function bloccato(){return !!(P&&P.id&&P.token&&!P.firma)}
 function filtrati(){var s=$('#f-stato').value,q=$('#f-cerca').value.trim().toLowerCase();
   return L.filter(function(x){return(!s||x.stato===s)&&(!q||((x.cliente&&x.cliente.ragione||'')+' '+x.numero+' '+(x.cliente&&x.cliente.referente||'')).toLowerCase().indexOf(q)>=0)})}
@@ -291,7 +293,7 @@ function apri(x){P=JSON.parse(JSON.stringify(x));var c0=P.condizioni||{};if(!P.t
   vista('v-editor');$('#e-msg').textContent='';$('#e-num').textContent=P.numero?'Preventivo '+P.numero:'Nuovo preventivo';$('#e-stato').value=P.stato;
   [].forEach.call(document.querySelectorAll('[data-c]'),function(el){el.value=(P.cliente||{})[el.dataset.c]||''});
   [].forEach.call(document.querySelectorAll('[data-k]'),function(el){var v=P.condizioni[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v});
-  $('#relazione').value=P.relazione||'';$('#elimina').hidden=!P.id||ME.ruolo!=='direzione';$('#duplica').hidden=!P.id;
+  $('#relazione').value=P.relazione||'';$('#elimina').hidden=!puoEliminare();$('#duplica').hidden=!P.id;
   caricaRichieste();disegnaVoci();statoFirma();
 }
 function leggi(){
@@ -376,7 +378,7 @@ function salva(){leggi();aggiorna();$('#e-msg').textContent='Salvataggio…';
   if(bloccato()){$('#e-msg').textContent='Preventivo inviato: per modificarlo serve lo sblocco di Vito.';return Promise.reject(new Error('bloccato'))}
   var b={stato:P.stato,cliente:P.cliente,voci:P.voci,condizioni:P.condizioni,relazione:P.relazione,totali:P.totali};
   var q=P.id?api('preventivi?id=eq.'+P.id,{method:'PATCH',body:b,prefer:'return=representation'}):api('preventivi',{method:'POST',body:b,prefer:'return=representation'});
-  return q.then(function(r){var x=r&&r[0];if(x){P.id=x.id;P.numero=x.numero;$('#e-num').textContent='Preventivo '+x.numero;$('#duplica').hidden=false;$('#elimina').hidden=ME.ruolo!=='direzione'}$('#e-msg').textContent='Salvato.';aggiorna();return x})
+  return q.then(function(r){var x=r&&r[0];if(x){P.id=x.id;P.numero=x.numero;$('#e-num').textContent='Preventivo '+x.numero;$('#duplica').hidden=false;$('#elimina').hidden=!puoEliminare()}$('#e-msg').textContent='Salvato.';aggiorna();return x})
   .catch(function(e){$('#e-msg').textContent=/preventivi/.test(e.message)?'Manca la tabella: esegui supabase/preventivi.sql in Supabase.':e.message;throw e});
 }
 $('#salva').onclick=function(){salva().catch(function(){})};

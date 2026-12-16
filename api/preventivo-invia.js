@@ -4,7 +4,7 @@
 
 import { randomBytes } from "node:crypto";
 import { body, config, db, emailOk, soloPost } from "./_lib.js";
-import { casellaStudio, corpoEmail, escHtml, inviaEmail } from "./_email.js";
+import { casellaStudio, copieStudio, corpoEmail, escHtml, inviaEmail } from "./_email.js";
 
 const SITO = "https://www.studiolongobardi.it";
 const GIORNI_VALIDITA = 15; // l'offerta vale 15 giorni da ogni invio
@@ -46,7 +46,7 @@ export default async function handler(req, res) {
   const saluto = c.referente ? `Gentile ${escHtml(c.referente)},` : "Gentile Cliente,";
   const inviata = await inviaEmail({
     to: email,
-    bcc: casellaStudio(),
+    bcc: copieStudio(),
     replyTo: casellaStudio(),
     subject: `Preventivo n. ${p.numero} · Studio Longobardi`,
     html: corpoEmail(`Preventivo n. ${p.numero}`, [
