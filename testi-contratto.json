@@ -1,0 +1,890 @@
+{
+ "versione": "1 del 16/12/2026",
+ "titolo": "CONTRATTO DI INCARICO PROFESSIONALE CONTINUATIVO",
+ "premessa": [
+  "Il Cliente intende avvalersi dell’assistenza professionale dello Studio per lo svolgimento di attività di consulenza e gestione degli adempimenti fiscali, contabili, amministrativi e del lavoro connessi alla propria attività.",
+  "Lo Studio svolge la propria attività professionale attraverso una struttura organizzata composta da professionisti e collaboratori specializzati, nel rispetto delle norme di legge e delle regole deontologiche della professione.",
+  "Il rapporto professionale tra le parti è fondato sui principi di fiducia, collaborazione, correttezza e trasparenza, indispensabili per il corretto svolgimento dell’incarico professionale."
+ ],
+ "premessa_fine": "Tutto ciò premesso, le parti convengono e stipulano quanto segue.",
+ "articoli": [
+  {
+   "n": 1,
+   "t": "CONFERIMENTO DELL’INCARICO",
+   "b": [
+    [
+     "p",
+     "Il Cliente conferisce allo Studio, che accetta, incarico professionale continuativo per l’esecuzione delle prestazioni indicate nel presente contratto."
+    ],
+    [
+     "p",
+     "Lo Studio svolgerà le attività oggetto dell’incarico con l’ausilio dei propri collaboratori e professionisti incaricati, sotto la direzione e responsabilità del Professionista."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "t": "NATURA DEL RAPPORTO PROFESSIONALE",
+   "b": [
+    [
+     "p",
+     "Il presente incarico ha natura di prestazione professionale continuativa e non costituisce in alcun modo rapporto di lavoro subordinato tra le parti."
+    ],
+    [
+     "p",
+     "Le prestazioni oggetto del presente incarico costituiscono obbligazioni di mezzi e non di risultato."
+    ],
+    [
+     "p",
+     "Lo Studio si impegna a svolgere l’incarico con la diligenza richiesta dalla natura dell’attività esercitata e nel rispetto della normativa vigente."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "t": "OGGETTO DELL’INCARICO",
+   "b": [
+    [
+     "p",
+     "L’incarico professionale ha ad oggetto lo svolgimento delle attività di consulenza e assistenza fiscale, contabile, amministrativa e del lavoro connesse alla gestione ordinaria dell’attività del Cliente."
+    ],
+    [
+     "p",
+     "Le prestazioni incluse nel presente incarico riguardano esclusivamente le attività ordinarie indicate nel presente contratto e nel relativo accordo economico tra le parti."
+    ],
+    [
+     "p",
+     "Le attività straordinarie non espressamente previste saranno oggetto di separato incarico e compenso."
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "t": "PRESTAZIONI PROFESSIONALI ORDINARIE INCLUSE",
+   "b": [
+    [
+     "p",
+     "Nell’ambito del presente incarico lo Studio si impegna a svolgere le attività professionali ordinarie connesse alla gestione amministrativa, contabile, fiscale e del lavoro dell’attività del Cliente."
+    ],
+    [
+     "p",
+     "A titolo esemplificativo e non esaustivo, rientrano tra le prestazioni ordinarie:"
+    ],
+    [
+     "s",
+     "Area contabile e fiscale"
+    ],
+    [
+     "li",
+     "tenuta della contabilità ordinaria o semplificata;"
+    ],
+    [
+     "li",
+     "registrazione delle operazioni contabili sulla base della documentazione fornita dal Cliente;"
+    ],
+    [
+     "li",
+     "predisposizione delle liquidazioni IVA periodiche;"
+    ],
+    [
+     "li",
+     "predisposizione e invio delle dichiarazioni fiscali obbligatorie previste dalla normativa vigente;"
+    ],
+    [
+     "li",
+     "predisposizione e invio delle certificazioni fiscali;"
+    ],
+    [
+     "li",
+     "predisposizione dei modelli F24 per il versamento delle imposte e dei contributi;"
+    ],
+    [
+     "li",
+     "gestione degli adempimenti fiscali periodici connessi alla contabilità."
+    ],
+    [
+     "s",
+     "Area lavoro e previdenza"
+    ],
+    [
+     "p",
+     "Qualora previsto nell’accordo economico tra le parti, rientrano nelle prestazioni ordinarie:"
+    ],
+    [
+     "li",
+     "elaborazione dei prospetti paga;"
+    ],
+    [
+     "li",
+     "predisposizione e invio delle denunce contributive e assicurative;"
+    ],
+    [
+     "li",
+     "gestione degli adempimenti ordinari connessi ai rapporti di lavoro;"
+    ],
+    [
+     "li",
+     "assistenza operativa in materia di gestione del personale."
+    ],
+    [
+     "s",
+     "Assistenza operativa ordinaria"
+    ],
+    [
+     "p",
+     "Sono altresì comprese:"
+    ],
+    [
+     "li",
+     "comunicazioni operative relative agli adempimenti ordinari;"
+    ],
+    [
+     "li",
+     "assistenza telefonica o via e-mail per chiarimenti di natura operativa;"
+    ],
+    [
+     "li",
+     "monitoraggio delle principali scadenze fiscali e contributive."
+    ],
+    [
+     "p",
+     "Le prestazioni sopra indicate saranno svolte sulla base della documentazione e delle informazioni fornite dal Cliente."
+    ],
+    [
+     "p",
+     "Lo Studio non potrà essere ritenuto responsabile per eventuali ritardi o irregolarità derivanti da documentazione incompleta, inesatta o consegnata tardivamente dal Cliente."
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "t": "PRESTAZIONI STRAORDINARIE NON INCLUSE",
+   "b": [
+    [
+     "p",
+     "Non rientrano tra le prestazioni ordinarie oggetto del presente incarico tutte le attività di consulenza straordinaria, strategica o specialistica."
+    ],
+    [
+     "p",
+     "Tali prestazioni saranno oggetto di separato incarico professionale e di specifico compenso, da concordare tra le parti."
+    ],
+    [
+     "p",
+     "A titolo esemplificativo e non esaustivo, rientrano tra le prestazioni straordinarie:"
+    ],
+    [
+     "s",
+     "Consulenza fiscale e societaria"
+    ],
+    [
+     "li",
+     "pianificazione fiscale e tributaria;"
+    ],
+    [
+     "li",
+     "analisi e ottimizzazione del carico fiscale;"
+    ],
+    [
+     "li",
+     "consulenza per la costituzione di società;"
+    ],
+    [
+     "li",
+     "consulenza per strutture societarie e holding;"
+    ],
+    [
+     "li",
+     "consulenza su assetti societari e governance aziendale."
+    ],
+    [
+     "s",
+     "Operazioni societarie"
+    ],
+    [
+     "li",
+     "costituzione di società;"
+    ],
+    [
+     "li",
+     "trasformazioni societarie;"
+    ],
+    [
+     "li",
+     "fusioni e scissioni;"
+    ],
+    [
+     "li",
+     "conferimenti e cessioni di partecipazioni;"
+    ],
+    [
+     "li",
+     "operazioni straordinarie di riorganizzazione aziendale."
+    ],
+    [
+     "s",
+     "Contenzioso e verifiche fiscali"
+    ],
+    [
+     "li",
+     "assistenza in verifiche fiscali o previdenziali;"
+    ],
+    [
+     "li",
+     "assistenza in accertamenti tributari;"
+    ],
+    [
+     "li",
+     "predisposizione di memorie difensive;"
+    ],
+    [
+     "li",
+     "gestione del contenzioso tributario."
+    ],
+    [
+     "s",
+     "Consulenza strategica e aziendale"
+    ],
+    [
+     "li",
+     "analisi di bilancio;"
+    ],
+    [
+     "li",
+     "controllo di gestione;"
+    ],
+    [
+     "li",
+     "predisposizione di business plan;"
+    ],
+    [
+     "li",
+     "pianificazione finanziaria;"
+    ],
+    [
+     "li",
+     "consulenza strategica per lo sviluppo dell’impresa."
+    ],
+    [
+     "s",
+     "Altre attività professionali"
+    ],
+    [
+     "li",
+     "predisposizione di pareri scritti;"
+    ],
+    [
+     "li",
+     "consulenze specifiche richieste dal Cliente;"
+    ],
+    [
+     "li",
+     "assistenza in operazioni straordinarie o progetti aziendali."
+    ],
+    [
+     "p",
+     "Le attività sopra indicate saranno svolte previo conferimento di specifico incarico professionale e previo accordo sul relativo compenso."
+    ],
+    [
+     "p",
+     "Lo Studio potrà richiedere il pagamento anticipato totale o parziale per l’avvio delle prestazioni straordinarie."
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "t": "OBBLIGHI DEL CLIENTE",
+   "b": [
+    [
+     "p",
+     "Il Cliente si impegna a collaborare attivamente con lo Studio al fine di consentire il corretto svolgimento dell’incarico professionale."
+    ],
+    [
+     "p",
+     "In particolare, il Cliente si impegna a:"
+    ],
+    [
+     "li",
+     "fornire allo Studio tutta la documentazione necessaria allo svolgimento delle attività professionali;"
+    ],
+    [
+     "li",
+     "garantire la completezza, veridicità e correttezza delle informazioni e dei documenti forniti;"
+    ],
+    [
+     "li",
+     "consegnare la documentazione entro le tempistiche indicate dallo Studio per consentire il rispetto delle scadenze normative;"
+    ],
+    [
+     "li",
+     "comunicare tempestivamente eventuali variazioni rilevanti riguardanti la propria attività, organizzazione aziendale o situazione fiscale."
+    ],
+    [
+     "s",
+     "RESPONSABILITÀ DEL CLIENTE"
+    ],
+    [
+     "p",
+     "Il Cliente è responsabile della veridicità e della completezza dei dati e dei documenti forniti allo Studio."
+    ],
+    [
+     "p",
+     "Lo Studio non potrà essere ritenuto responsabile per eventuali errori, omissioni o conseguenze derivanti da:"
+    ],
+    [
+     "li",
+     "documentazione incompleta;"
+    ],
+    [
+     "li",
+     "informazioni inesatte o non veritiere;"
+    ],
+    [
+     "li",
+     "documentazione consegnata tardivamente;"
+    ],
+    [
+     "li",
+     "mancata comunicazione di informazioni rilevanti da parte del Cliente."
+    ],
+    [
+     "s",
+     "DOCUMENTAZIONE CONSEGNATA IN RITARDO"
+    ],
+    [
+     "p",
+     "Qualora la documentazione venga consegnata oltre i termini indicati dallo Studio, quest’ultimo non potrà garantire il rispetto delle scadenze normative."
+    ],
+    [
+     "p",
+     "In tali casi il Cliente solleva espressamente lo Studio da qualsiasi responsabilità per eventuali sanzioni o conseguenze derivanti dal ritardo."
+    ],
+    [
+     "s",
+     "IMPORTANTE"
+    ],
+    [
+     "p",
+     "Il Cliente riconosce che il corretto svolgimento dell’incarico professionale presuppone una collaborazione attiva e tempestiva tra le parti."
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "t": "ORGANIZZAZIONE DELLO STUDIO E CANALI DI COMUNICAZIONE",
+   "b": [
+    [
+     "p",
+     "Lo Studio svolge la propria attività attraverso una struttura organizzata composta da professionisti e collaboratori, al fine di garantire efficienza operativa, qualità del servizio e rispetto delle scadenze normative."
+    ],
+    [
+     "p",
+     "Il Cliente prende atto che le attività professionali sono gestite secondo procedure interne e attraverso i referenti individuati dallo Studio."
+    ],
+    [
+     "s",
+     "Modalità di comunicazione"
+    ],
+    [
+     "p",
+     "Le comunicazioni operative tra il Cliente e lo Studio dovranno avvenire esclusivamente attraverso i canali ufficiali dello Studio, quali:"
+    ],
+    [
+     "li",
+     "e-mail aziendale dello Studio;"
+    ],
+    [
+     "li",
+     "telefono dello Studio negli orari di apertura;"
+    ],
+    [
+     "li",
+     "eventuali piattaforme digitali o gestionali indicati dallo Studio."
+    ],
+    [
+     "p",
+     "Lo Studio potrà indicare al Cliente i referenti operativi incaricati della gestione delle diverse attività."
+    ],
+    [
+     "s",
+     "Canali personali"
+    ],
+    [
+     "p",
+     "Per garantire una corretta organizzazione delle attività professionali, eventuali comunicazioni inviate tramite canali personali del Professionista o dei collaboratori (quali numeri di telefono privati o account personali) non potranno essere considerate comunicazioni ufficiali dello Studio."
+    ],
+    [
+     "s",
+     "Tempi di gestione delle richieste"
+    ],
+    [
+     "p",
+     "Le richieste del Cliente saranno gestite compatibilmente con l’organizzazione dello Studio e con le attività già programmate."
+    ],
+    [
+     "p",
+     "Lo Studio si impegna a fornire riscontro entro tempi ragionevoli in relazione alla natura e complessità della richiesta."
+    ],
+    [
+     "s",
+     "Incontri e consulenze"
+    ],
+    [
+     "p",
+     "Eventuali incontri o consulenze specifiche potranno essere concordati previo appuntamento."
+    ],
+    [
+     "p",
+     "Le consulenze che eccedono la normale assistenza operativa potranno essere considerate prestazioni straordinarie, soggette a separato compenso."
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "t": "COMPENSI PROFESSIONALI",
+   "b": [
+    [
+     "p",
+     "Per lo svolgimento delle prestazioni professionali oggetto del presente incarico il Cliente si impegna a corrispondere allo Studio i compensi professionali concordati tra le parti e indicati nel relativo accordo economico o preventivo allegato al presente contratto."
+    ],
+    [
+     "p",
+     "I compensi sono determinati sulla base della tipologia di attività svolta, della complessità dell’incarico e del volume delle operazioni connesse all’attività del Cliente."
+    ],
+    [
+     "p",
+     "Ai compensi professionali dovranno essere aggiunti:"
+    ],
+    [
+     "li",
+     "il contributo previdenziale previsto dalla normativa vigente;"
+    ],
+    [
+     "li",
+     "l’IVA nella misura di legge;"
+    ],
+    [
+     "li",
+     "ritenute d’acconto applicate"
+    ],
+    [
+     "li",
+     "eventuali spese vive sostenute per conto del Cliente."
+    ],
+    [
+     "s",
+     "Modalità di pagamento"
+    ],
+    [
+     "p",
+     "Il pagamento dei compensi professionali avverrà secondo la periodicità e le modalità indicate nell’Allegato A."
+    ],
+    [
+     "p",
+     "A titolo di acconto sul compenso professionale, il Cliente corrisponderà allo Studio un importo pari al 30% del compenso complessivamente pattuito, da versarsi al momento del conferimento dell’incarico. Tale importo sarà imputato ai compensi professionali dovuti e detratto dalle successive fatture."
+    ],
+    [
+     "p",
+     "Il restante importo sarà corrisposto secondo la periodicità indicata nell’Allegato A."
+    ],
+    [
+     "p",
+     "Qualora sia scelto il pagamento mediante addebito diretto SEPA (SEPA Direct Debit), il Cliente autorizza espressamente lo Studio ad emettere disposizioni di addebito sul conto corrente da lui indicato mediante mandato SEPA."
+    ],
+    [
+     "p",
+     "Il Cliente si impegna a garantire la disponibilità delle somme necessarie sul conto corrente alla data prevista per l’addebito."
+    ],
+    [
+     "s",
+     "Mancato pagamento"
+    ],
+    [
+     "p",
+     "In caso di mancato pagamento dei compensi professionali o di mancato buon fine dell’addebito SEPA per qualsiasi motivo imputabile al Cliente, lo Studio potrà:"
+    ],
+    [
+     "li",
+     "sospendere l’erogazione delle prestazioni professionali;"
+    ],
+    [
+     "li",
+     "richiedere il pagamento immediato delle somme dovute;"
+    ],
+    [
+     "li",
+     "applicare gli interessi di mora previsti dalla normativa vigente."
+    ],
+    [
+     "s",
+     "Spese e attività straordinarie"
+    ],
+    [
+     "p",
+     "Le attività straordinarie non comprese nel presente incarico saranno oggetto di separato accordo economico."
+    ],
+    [
+     "p",
+     "Per tali attività lo Studio potrà richiedere il pagamento anticipato totale o parziale del compenso."
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "t": "REVISIONE E AGGIORNAMENTO DEI COMPENSI",
+   "b": [
+    [
+     "p",
+     "I compensi professionali pattuiti nel presente contratto sono determinati sulla base delle informazioni e del volume di attività conosciuti al momento della sottoscrizione dell’incarico."
+    ],
+    [
+     "p",
+     "Qualora nel corso del rapporto professionale si verifichino variazioni rilevanti nell’attività del Cliente o nel volume delle prestazioni richieste allo Studio, quest’ultimo potrà proporre un adeguamento dei compensi professionali."
+    ],
+    [
+     "s",
+     "Cause di revisione del compenso"
+    ],
+    [
+     "p",
+     "A titolo esemplificativo, potranno costituire causa di revisione dei compensi:"
+    ],
+    [
+     "li",
+     "incremento del fatturato o del volume d’affari del Cliente;"
+    ],
+    [
+     "li",
+     "aumento del numero dei dipendenti o collaboratori;"
+    ],
+    [
+     "li",
+     "aumento del numero delle operazioni contabili;"
+    ],
+    [
+     "li",
+     "introduzione di nuovi adempimenti normativi;"
+    ],
+    [
+     "li",
+     "ampliamento delle attività richieste allo Studio."
+    ],
+    [
+     "s",
+     "Aggiornamento annuale ISTAT"
+    ],
+    [
+     "p",
+     "I compensi professionali potranno essere aggiornati annualmente in misura pari alla variazione dell’indice ISTAT dei prezzi al consumo per le famiglie di operai e impiegati (FOI)."
+    ],
+    [
+     "p",
+     "L’eventuale aggiornamento potrà essere applicato con decorrenza dal 1° gennaio di ogni anno."
+    ],
+    [
+     "s",
+     "Comunicazione della revisione"
+    ],
+    [
+     "p",
+     "Eventuali variazioni dei compensi saranno comunicate al Cliente almeno 30 giorni prima."
+    ],
+    [
+     "p",
+     "In mancanza di contestazioni entro tale termine, le nuove condizioni economiche si intenderanno accettate."
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "t": "SOSPENSIONE DELLE PRESTAZIONI PROFESSIONALI",
+   "b": [
+    [
+     "p",
+     "Lo Studio ha facoltà di sospendere temporaneamente l’esecuzione delle prestazioni professionali oggetto del presente incarico qualora si verifichi una delle seguenti circostanze:"
+    ],
+    [
+     "li",
+     "mancato pagamento dei compensi professionali pattuiti;"
+    ],
+    [
+     "li",
+     "mancato buon fine degli addebiti SEPA;"
+    ],
+    [
+     "li",
+     "mancata consegna della documentazione necessaria allo svolgimento delle attività professionali;"
+    ],
+    [
+     "li",
+     "mancato rispetto degli obblighi contrattuali da parte del Cliente."
+    ],
+    [
+     "p",
+     "La sospensione delle prestazioni sarà comunicata al Cliente mediante comunicazione scritta."
+    ],
+    [
+     "s",
+     "Effetti della sospensione"
+    ],
+    [
+     "p",
+     "Durante il periodo di sospensione delle attività, lo Studio non potrà essere ritenuto responsabile per eventuali ritardi, sanzioni o conseguenze derivanti dalla mancata esecuzione degli adempimenti fiscali, contabili o previdenziali."
+    ],
+    [
+     "s",
+     "Ripresa delle attività"
+    ],
+    [
+     "p",
+     "Le attività professionali potranno riprendere esclusivamente a seguito della regolarizzazione delle condizioni che hanno determinato la sospensione, ivi incluso l’integrale pagamento delle somme dovute."
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "t": "LIMITAZIONE DELLA RESPONSABILITÀ PROFESSIONALE",
+   "b": [
+    [
+     "p",
+     "Le prestazioni oggetto del presente incarico costituiscono obbligazioni di mezzi e non di risultato."
+    ],
+    [
+     "p",
+     "Lo Studio si impegna a svolgere l’incarico con la diligenza richiesta dalla natura dell’attività professionale esercitata, nel rispetto della normativa vigente e delle regole deontologiche della professione."
+    ],
+    [
+     "s",
+     "Limiti della responsabilità"
+    ],
+    [
+     "p",
+     "Lo Studio risponde esclusivamente nei casi di dolo o colpa grave nello svolgimento delle prestazioni professionali."
+    ],
+    [
+     "p",
+     "In ogni caso, la responsabilità dello Studio non potrà eccedere i limiti previsti dalla copertura assicurativa per la responsabilità civile professionale in essere al momento del verificarsi dell’evento."
+    ],
+    [
+     "s",
+     "Documentazione e informazioni del Cliente"
+    ],
+    [
+     "p",
+     "Il Cliente è responsabile della veridicità, completezza e tempestività delle informazioni e dei documenti forniti allo Studio."
+    ],
+    [
+     "p",
+     "Lo Studio non potrà essere ritenuto responsabile per eventuali errori, omissioni o conseguenze derivanti da:"
+    ],
+    [
+     "li",
+     "documentazione incompleta;"
+    ],
+    [
+     "li",
+     "documentazione inesatta o non veritiera;"
+    ],
+    [
+     "li",
+     "documentazione consegnata tardivamente;"
+    ],
+    [
+     "li",
+     "mancata comunicazione di informazioni rilevanti da parte del Cliente."
+    ],
+    [
+     "s",
+     "Interpretazione della normativa"
+    ],
+    [
+     "p",
+     "Il Cliente prende atto che la normativa fiscale, previdenziale e societaria può essere soggetta a interpretazioni diverse da parte dell’Amministrazione finanziaria o delle autorità competenti."
+    ],
+    [
+     "p",
+     "Lo Studio non potrà essere ritenuto responsabile per eventuali contestazioni derivanti da interpretazioni normative adottate in buona fede e conformi alla prassi professionale al momento dell’esecuzione dell’incarico."
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "t": "DURATA DELL’INCARICO E RECESSO",
+   "b": [
+    [
+     "p",
+     "Il presente incarico professionale ha la durata indicata nell’Allegato A, a decorrere dalla data ivi riportata."
+    ],
+    [
+     "p",
+     "Alla scadenza, il contratto si intenderà automaticamente rinnovato di anno in anno, salvo disdetta di una delle parti."
+    ],
+    [
+     "p",
+     "La disdetta dovrà essere comunicata mediante comunicazione scritta con un preavviso di almeno 90 giorni rispetto alla scadenza."
+    ],
+    [
+     "s",
+     "Recesso anticipato del Cliente"
+    ],
+    [
+     "p",
+     "Il Cliente potrà recedere anticipatamente dal presente incarico mediante comunicazione scritta."
+    ],
+    [
+     "p",
+     "In caso di recesso anticipato senza giusta causa, il Cliente sarà tenuto a corrispondere allo Studio, a titolo di indennizzo per la riorganizzazione delle attività professionali, un importo pari a tre mensilità del compenso professionale pattuito."
+    ],
+    [
+     "p",
+     "Resta in ogni caso dovuto il pagamento delle prestazioni già maturate fino alla data di cessazione del rapporto."
+    ],
+    [
+     "s",
+     "Recesso del Professionista"
+    ],
+    [
+     "p",
+     "Lo Studio potrà rinunciare all’incarico professionale qualora sussistano giustificati motivi, tra cui:"
+    ],
+    [
+     "li",
+     "mancato pagamento dei compensi professionali;"
+    ],
+    [
+     "li",
+     "mancata collaborazione del Cliente;"
+    ],
+    [
+     "li",
+     "mancata consegna della documentazione necessaria;"
+    ],
+    [
+     "li",
+     "comportamenti incompatibili con il corretto svolgimento del rapporto professionale."
+    ],
+    [
+     "p",
+     "In tali casi lo Studio comunicherà la rinuncia al mandato mediante comunicazione scritta."
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "t": "TRATTAMENTO DEI DATI PERSONALI",
+   "b": [
+    [
+     "p",
+     "Le parti dichiarano di essersi reciprocamente informate ai sensi della normativa vigente in materia di protezione dei dati personali, in particolare del Regolamento UE 2016/679 (GDPR)."
+    ],
+    [
+     "p",
+     "I dati personali forniti saranno trattati esclusivamente per le finalità connesse all’esecuzione del presente incarico professionale."
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "t": "FORO COMPETENTE",
+   "b": [
+    [
+     "p",
+     "Per ogni controversia relativa all’interpretazione o esecuzione del presente contratto sarà competente in via esclusiva il Foro di Torre Annunziata, salvo diversa previsione inderogabile di legge."
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "t": "TUTELA DEL PERSONALE E DEL KNOW-HOW DELLO STUDIO",
+   "b": [
+    [
+     "p",
+     "Il Cliente riconosce che lo Studio svolge la propria attività attraverso una struttura organizzata composta da professionisti, dipendenti e collaboratori, società esterne di collaborazione e professionisti esterni il cui apporto professionale costituisce parte integrante del valore del servizio reso."
+    ],
+    [
+     "p",
+     "Il Cliente si impegna pertanto a non assumere direttamente, né indirettamente, né a instaurare rapporti di collaborazione professionale con dipendenti o collaboratori dello Studio che abbiano operato nell’ambito del presente incarico."
+    ],
+    [
+     "s",
+     "Durata del divieto"
+    ],
+    [
+     "p",
+     "Tale impegno rimarrà valido per tutta la durata del rapporto professionale e per i 12 mesi successivi alla cessazione del rapporto contrattuale."
+    ],
+    [
+     "s",
+     "Penale"
+    ],
+    [
+     "p",
+     "In caso di violazione della presente clausola, il Cliente sarà tenuto a corrispondere allo Studio, a titolo di penale, un importo pari a € 20.000,00, fatto salvo il diritto al risarcimento dell’eventuale maggior danno."
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "t": "UTILIZZO DI SISTEMI DI INTELLIGENZA ARTIFICIALE",
+   "b": [
+    [
+     "p",
+     "Ai sensi dell’art. 13 della Legge 23 settembre 2025, n. 132, lo Studio informa il Cliente che, nello svolgimento dell’incarico, può avvalersi di sistemi di intelligenza artificiale esclusivamente come strumenti di supporto, per esempio per organizzare ed elaborare dati e documenti, predisporre bozze, svolgere ricerche e controlli."
+    ],
+    [
+     "p",
+     "Il lavoro intellettuale dei professionisti resta prevalente: ogni valutazione, decisione e documento destinato al Cliente o alle amministrazioni è verificato e approvato dallo Studio, che ne mantiene la piena responsabilità professionale."
+    ],
+    [
+     "p",
+     "I sistemi sono utilizzati nel rispetto del Regolamento UE 2016/679 (GDPR) e del Regolamento UE 2024/1689 (AI Act), tramite fornitori che agiscono come responsabili del trattamento e con misure adeguate a garantire la riservatezza dei dati. Il Cliente può chiedere in ogni momento informazioni sui sistemi utilizzati."
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "t": "RINVIO ALLE NORME DI LEGGE",
+   "b": [
+    [
+     "p",
+     "Per quanto non espressamente previsto nel presente contratto si applicano le disposizioni di legge vigenti in materia e le norme dell’ordinamento professionale."
+    ]
+   ]
+  }
+ ],
+ "clausole": [
+  {
+   "art": 6,
+   "t": "Obblighi e responsabilità del Cliente (esonero di responsabilità dello Studio)"
+  },
+  {
+   "art": 9,
+   "t": "Revisione e aggiornamento dei compensi"
+  },
+  {
+   "art": 10,
+   "t": "Sospensione delle prestazioni professionali"
+  },
+  {
+   "art": 11,
+   "t": "Limitazione della responsabilità professionale"
+  },
+  {
+   "art": 12,
+   "t": "Durata dell'incarico e recesso"
+  },
+  {
+   "art": 14,
+   "t": "Foro competente"
+  },
+  {
+   "art": 15,
+   "t": "Tutela del personale e del know-how dello Studio (divieto di assunzione e penale)"
+  }
+ ],
+ "chiusura": "L’accordo economico è stabilito dall’«ALLEGATO A» del presente contratto.",
+ "assicurazione": "",
+ "privacy": {
+  "versione": "1 del 16/12/2026",
+  "url": "/informativa-clienti"
+ }
+}
