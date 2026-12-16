@@ -13,8 +13,13 @@ var SEZ=[['contabile','Servizi contabili','Tenuta contabilità (ordinaria / semp
  ['lavoro','Area lavoro','Gestione amministrativa del personale.'],
  ['consulenza','Consulenza',''],
  ['altri','Altri adempimenti','']];
+/* Dal 16/12/2026 (condizioni.calcolo = 2) le voci "al mese" valgono 12 mesi e quelle "a semestre" 2 semestri:
+   il compenso è annuale. I preventivi già inviati o firmati prima restano calcolati come allora. */
+var PERIODI={mese:[12,'mesi'],semestre:[2,'semestri']};
+function periodi(v,c){return c&&+c.calcolo>=2&&PERIODI[v.u]?PERIODI[v.u]:null}
+function importo(v,c){if(v.testo!=null)return 0;var pe=periodi(v,c);return n(v.q)*n(v.p)*(pe?pe[0]:1)}
 function conti(p){var c=p.condizioni,imp=0;
-  p.voci.forEach(function(v){if(v.testo==null)imp+=n(v.q)*n(v.p)});
+  p.voci.forEach(function(v){imp+=importo(v,c)});
   var cassa=imp*n(c.cassa)/100,iva=(imp+cassa)*n(c.iva)/100,tot=imp+cassa+iva,rit=c.ritenuta?imp*.2:0,dovuto=tot-rit,acc=dovuto*n(c.acconto)/100,nr=+c.rate||1,rata=(dovuto-acc)/nr;
   var r=function(x){return Math.round(x*100)/100};
   return{imponibile:r(imp),cassa:r(cassa),iva:r(iva),totale:r(tot),ritenuta:r(rit),dovuto:r(dovuto),acconto:r(acc),rate:nr,rata:r(rata)};
@@ -39,7 +44,7 @@ function documento(p,assoluto){var c=p.cliente||{},k=p.condizioni,t=conti(p),img
   SEZ.forEach(function(s){var V=p.voci.filter(function(v){return (v.sez||'altri')===s[0]&&(v.d||'').trim()});if(!V.length)return;i++;
     h+='<h3>'+i+'. '+esc(s[1])+'</h3>'+(s[2]?'<p>'+esc(s[2])+'</p>':'');
     h+='<table><thead><tr><th>Prestazione</th><th class="r">Compenso</th></tr></thead><tbody>'+V.map(function(v){
-      var pr=v.testo!=null?esc(v.testo):(v.da?'da ':'')+eur(n(v.p))+(v.u?(v.u==='cad.'?' cad.':' '+({anno:'all\'anno',semestre:'a semestre',mese:'al mese'})[v.u]):'')+(v.testo==null&&n(v.q)!==1?' × '+String(v.q).replace('.',',')+' = '+eur(n(v.q)*n(v.p)):'');
+      var pr=v.testo!=null?esc(v.testo):(v.da?'da ':'')+eur(n(v.p))+(v.u?(v.u==='cad.'?' cad.':' '+({anno:'all\'anno',semestre:'a semestre',mese:'al mese'})[v.u]):'')+(v.testo==null&&(n(v.q)!==1||periodi(v,k))?(n(v.q)!==1?' × '+String(v.q).replace('.',','):'')+(periodi(v,k)?' × '+periodi(v,k)[0]+' '+periodi(v,k)[1]:'')+' = '+eur(importo(v,k)):'');
       return '<tr><td>'+esc(v.d)+'</td><td class="r">'+pr+'</td></tr>'}).join('')+'</tbody></table>';
   });
   i++;h+='<h3>'+i+'. Compenso complessivo</h3><table class="riep"><tbody><tr><td>Imponibile</td><td class="r">'+eur(t.imponibile)+'</td></tr><tr><td>Cassa previdenziale '+esc(k.cassa)+'%</td><td class="r">'+eur(t.cassa)+'</td></tr><tr><td>IVA '+esc(k.iva)+'%</td><td class="r">'+eur(t.iva)+'</td></tr><tr class="fin"><td>Totale</td><td class="r">'+eur(t.totale)+'</td></tr>'+(t.ritenuta?'<tr><td>Ritenuta d\'acconto 20%</td><td class="r">-'+eur(t.ritenuta)+'</td></tr><tr class="fin"><td>Netto da pagare</td><td class="r">'+eur(t.dovuto)+'</td></tr>':'')+'</tbody></table>';
@@ -65,5 +70,5 @@ function documento(p,assoluto){var c=p.cliente||{},k=p.condizioni,t=conti(p),img
 
 var CSS="/* ---- documento (anteprima, PDF e Word) ---- */\n.doc{font-family:Calibri,Inter,Arial,sans-serif;color:#1d2433;font-size:13.5px;line-height:1.5;padding:0 34px 30px}\n.doc .ci{display:block;width:calc(100% + 68px);margin:0 -34px 10px}\n.doc .testata{padding:22px 0 12px;margin:0 0 12px;border-bottom:2px solid #C9A35B}\n.doc .testata img{display:block;width:260px;max-width:60%;height:auto}\n.doc h1{font:800 17px Montserrat,Arial,sans-serif;text-align:center;margin:12px 0 2px;color:#0F2C5C}\n.doc h2{font:800 15px Montserrat,Arial,sans-serif;text-align:center;margin:0 0 16px;color:#0F2C5C}\n.doc h3{font:800 13.5px Arial,sans-serif;margin:18px 0 6px;color:#0F2C5C;text-transform:uppercase;break-after:avoid;page-break-after:avoid}\n.doc p{margin:0 0 8px}\n.doc table{width:100%;border-collapse:collapse;margin:6px 0 10px}\n.doc th,.doc td{border:1px solid #9aa6bb;padding:5px 8px;text-align:left;vertical-align:top}\n.doc th{background:#EEF2F8}\n.doc td.r,.doc th.r{text-align:right;white-space:nowrap}\n.doc .riep td{border:0;border-bottom:1px solid #d5dbe6;padding:4px 8px}\n.doc .riep tr.fin td{font-weight:800;border-bottom:2px solid #0F2C5C}\n.doc .firme{display:flex;justify-content:space-between;gap:40px;margin-top:34px}\n.doc .firme div{flex:1}.doc .firme span{display:block;border-bottom:1px solid #1d2433;height:40px}\n.doc .rel{page-break-before:always;break-before:page}\n.doc .pie{margin-top:26px;padding-top:8px;border-top:1px solid #c9d3e3;font-size:11px;color:#5e6b85;text-align:center}\n.doc .firmato{border:2px solid #2E7D55;background:#F2FAF5;padding:10px 12px;font-size:12px;line-height:1.45;color:#1d2433;margin-top:6px}.doc .firmato b{color:#2E7D55}\n.doc .fv{display:block;width:230px;max-width:100%;height:auto;margin:6px 0 -10px}.doc .firme span.sl{height:4px}.doc .ruolo{display:block;font-size:12px;margin-top:4px;color:#1d2433}\n.doc .firmato code{font-size:10.5px;word-break:break-all}\n";
 if(!document.getElementById('sl-doc-css')){var st=document.createElement('style');st.id='sl-doc-css';st.textContent=CSS;document.head.appendChild(st)}
-window.SLDoc={documento:documento,conti:conti,SEZ:SEZ,RN:RN,PAG:PAG,IBAN:IBAN,GIORNI_VALIDITA:GIORNI_VALIDITA,CSS:CSS,esc:esc,n:n,eur:eur,dIt:dIt};
+window.SLDoc={documento:documento,conti:conti,importo:importo,SEZ:SEZ,RN:RN,PAG:PAG,IBAN:IBAN,GIORNI_VALIDITA:GIORNI_VALIDITA,CSS:CSS,esc:esc,n:n,eur:eur,dIt:dIt};
 })();

@@ -184,7 +184,7 @@ table.voci td.t{text-align:right;white-space:nowrap;font-weight:600;padding-top:
 </main>
 
 <div id="stampa"></div>
-<script src="/preventivo-doc.js?v=3"></script>
+<script src="/preventivo-doc.js?v=4"></script>
 <script>
 (function(){
 "use strict";
@@ -287,7 +287,7 @@ function nuovoP(){var a=new Date().getFullYear()+1;
   return{id:null,stato:'bozza',cliente:{},voci:[],relazione:'',condizioni:Object.assign({},PRED,{data:oggi(),dal:a+'-01-01',al:a+'-12-31'})}}
 $('#nuovo').onclick=function(){apri(nuovoP())};
 $('#indietro').onclick=elenco;
-function apri(x){P=JSON.parse(JSON.stringify(x));var c0=P.condizioni||{};if(c0.metodo&&!c0.pagamento)c0.pagamento=/bonifico/i.test(c0.metodo)?'bonifico':'sepa';P.condizioni=Object.assign({},PRED,c0);
+function apri(x){P=JSON.parse(JSON.stringify(x));var c0=P.condizioni||{};if(!P.token&&!P.firma)c0.calcolo=2;if(c0.metodo&&!c0.pagamento)c0.pagamento=/bonifico/i.test(c0.metodo)?'bonifico':'sepa';P.condizioni=Object.assign({},PRED,c0);
   vista('v-editor');$('#e-msg').textContent='';$('#e-num').textContent=P.numero?'Preventivo '+P.numero:'Nuovo preventivo';$('#e-stato').value=P.stato;
   [].forEach.call(document.querySelectorAll('[data-c]'),function(el){el.value=(P.cliente||{})[el.dataset.c]||''});
   [].forEach.call(document.querySelectorAll('[data-k]'),function(el){var v=P.condizioni[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v==null?'':v});
@@ -304,20 +304,20 @@ function riga(v){return{d:v.d,q:1,p:v.p==null?null:v.p,u:v.u||'',testo:v.testo||
 [].forEach.call(document.querySelectorAll('#cat button'),function(b){b.onclick=function(){leggi();var v=LISTINO[b.dataset.g].voci[b.dataset.v];P.voci.push(riga(v));if(v.piu)P.voci.push(riga(v.piu));disegnaVoci()}});
 $('#libera').onclick=function(){leggi();P.voci.push({d:'',q:1,p:0,u:'',sez:'altri'});disegnaVoci()};
 $('#testo').onclick=function(){leggi();P.voci.push({d:'',testo:'incluso',sez:'altri'});disegnaVoci()};
-var UN=[['','una tantum'],['cad.','cad.'],['anno','all\'anno'],['semestre','a semestre'],['mese','al mese']];
+var UN=[['','una tantum'],['cad.','cad.'],['anno','all\'anno'],['semestre','a semestre (× 2)'],['mese','al mese (× 12)']];
 function disegnaVoci(){
   $('#voci').innerHTML=P.voci.map(function(v,i){
     var hint=v.max?'Listino '+eur(v.min)+' – '+eur(v.max):v.da?'Listino da '+eur(v.min):'';
     var sez='<label>Sezione<select data-f="sez">'+SEZ.map(function(x){return '<option value="'+x[0]+'"'+(v.sez===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>';
     return '<div class="vr" data-i="'+i+'"><div class="d"><textarea data-f="d" rows="1" placeholder="Descrizione della prestazione">'+esc(v.d)+'</textarea><button class="x" type="button" title="Togli" data-x="'+i+'">×</button></div>'+
       (v.testo!=null?'<div class="k testo">'+sez+'<label>Compenso (testo)<input data-f="testo" value="'+esc(v.testo)+'"></label></div>':
-      '<div class="k">'+sez+'<label>Q.tà<input data-f="q" inputmode="decimal" value="'+esc(String(v.q).replace('.',','))+'"></label><label>Prezzo €<input data-f="p" inputmode="decimal" value="'+esc(String(v.p).replace('.',','))+'"></label><label>Unità<select data-f="u">'+UN.map(function(u){return '<option value="'+u[0]+'"'+(v.u===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></label><span class="t">'+eur(n(v.q)*n(v.p))+'</span></div>'+(hint?'<span class="hint">'+hint+'</span>':''))+'</div>'}).join('')||'<p class="vuoto">Aggiungi le prestazioni dal listino qui sopra.</p>';
+      '<div class="k">'+sez+'<label>Q.tà<input data-f="q" inputmode="decimal" value="'+esc(String(v.q).replace('.',','))+'"></label><label>Prezzo €<input data-f="p" inputmode="decimal" value="'+esc(String(v.p).replace('.',','))+'"></label><label>Unità<select data-f="u">'+UN.map(function(u){return '<option value="'+u[0]+'"'+(v.u===u[0]?' selected':'')+'>'+u[1]+'</option>'}).join('')+'</select></label><span class="t">'+eur(SLDoc.importo(v,P.condizioni))+'</span></div>'+(hint?'<span class="hint">'+hint+'</span>':''))+'</div>'}).join('')||'<p class="vuoto">Aggiungi le prestazioni dal listino qui sopra.</p>';
   [].forEach.call(document.querySelectorAll('#voci textarea'),cresci);
   aggiorna();
 }
 function cresci(t){t.style.height='auto';t.style.height=Math.max(44,t.scrollHeight+2)+'px'}
 $('#voci').addEventListener('input',function(e){var tr=e.target.closest('.vr');if(!tr||!e.target.dataset.f)return;var v=P.voci[tr.dataset.i],f=e.target.dataset.f;v[f]=e.target.value;
-  if(f==='d')cresci(e.target);if(f==='q'||f==='p'){tr.querySelector('.t').textContent=eur(n(v.q)*n(v.p))}aggiorna()});
+  if(f==='d')cresci(e.target);if(f==='q'||f==='p'){tr.querySelector('.t').textContent=eur(SLDoc.importo(v,P.condizioni))}aggiorna()});
 $('#voci').addEventListener('change',function(e){var tr=e.target.closest('.vr');if(tr&&(e.target.dataset.f==='sez'||e.target.dataset.f==='u')){P.voci[tr.dataset.i][e.target.dataset.f]=e.target.value;aggiorna()}});
 $('#voci').addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(b){leggi();P.voci.splice(+b.dataset.x,1);disegnaVoci()}});
 document.querySelector('#v-editor').addEventListener('input',function(e){if(!e.target.closest('#voci'))aggiorna()});
