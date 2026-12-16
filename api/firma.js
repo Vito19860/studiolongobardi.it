@@ -10,6 +10,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { body, clip, config, db } from "./_lib.js";
 import { casellaStudio, copieStudio, corpoEmail, escHtml, inviaEmail } from "./_email.js";
+import { pdfInformativa } from "./_informativa.js";
 
 const SITO = "https://www.studiolongobardi.it";
 const MINUTI = 10, TENTATIVI = 5, INVII_MAX = 8;
@@ -119,12 +120,19 @@ export default async function handler(req, res) {
 
     const link = `${SITO}/firma?t=${t}`;
     const quando = new Date(firma.data).toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "long", timeStyle: "short" });
+    // informativa privacy con la presa visione del cliente, allegata in PDF (se non riesce, l'email parte lo stesso)
+    let allegati;
+    try {
+      const pdf = await pdfInformativa({ nome, email, cliente: p.cliente?.ragione || "", numero: p.numero, data: firma.data, versione: T.privacy.versione, ip: firma.ip });
+      allegati = [{ filename: `Informativa privacy - preventivo ${String(p.numero).replace(/[\/\\]/g, "-")}.pdf`, content: pdf, contentType: "application/pdf" }];
+    } catch (e) { console.error("PDF informativa", (e.message || String(e)).slice(0, 300)); }
     await inviaEmail({
-      to: email, bcc: copieStudio(), replyTo: casellaStudio(),
+      to: email, bcc: copieStudio(), replyTo: casellaStudio(), attachments: allegati,
       subject: `Preventivo n. ${p.numero} firmato · Studio Longobardi`,
       html: corpoEmail("Grazie, il preventivo è firmato", [
         `Il preventivo n. ${escHtml(p.numero)}${p.cliente?.ragione ? ` per <b>${escHtml(p.cliente.ragione)}</b>` : ""} è stato firmato da <b>${escHtml(nome)}</b> il ${escHtml(quando)}.`,
         "Dal link qui sotto puoi rivedere e scaricare in PDF il documento firmato, in qualsiasi momento.",
+        ...(allegati ? ["In allegato trovi l'informativa privacy dello Studio, con la tua dichiarazione di presa visione."] : []),
         "Lo studio ti contatterà a breve per i prossimi passi.",
       ], { url: link, testo: "Apri il documento firmato" }),
       text: `Il preventivo n. ${p.numero} è stato firmato da ${nome} il ${quando}.\nDocumento firmato: ${link}\n\nStudio Longobardi · 081 801 1388`,

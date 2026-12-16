@@ -7,7 +7,7 @@ export const casellaStudio = () => (process.env.SMTP_USER || "").trim();
 export const AMMINISTRAZIONE = ["valeria@studiolongobardi.it", "maria@studiolongobardi.it"];
 export const copieStudio = () => [casellaStudio(), ...AMMINISTRAZIONE].filter(Boolean);
 
-export async function inviaEmail({ to, bcc, subject, html, text, replyTo }) {
+export async function inviaEmail({ to, bcc, subject, html, text, replyTo, attachments }) {
   const user = casellaStudio();
   const pass = process.env.SMTP_PASS || "";
   if (!user || !pass || !to) return false;
@@ -20,7 +20,7 @@ export async function inviaEmail({ to, bcc, subject, html, text, replyTo }) {
     });
     await t.sendMail({
       from: `"Studio Longobardi" <${user}>`, to, ...(bcc ? { bcc } : {}), ...(replyTo ? { replyTo } : {}),
-      subject: String(subject).replace(/[\r\n]+/g, " ").slice(0, 160), text, html,
+      subject: String(subject).replace(/[\r\n]+/g, " ").slice(0, 160), text, html, ...(attachments ? { attachments } : {}),
     });
     return true;
   } catch (e) {

@@ -98,7 +98,7 @@
       "includeFiles": "api/_modelli/**"
     },
     "api/firma.js": {
-      "includeFiles": "testi-contratto.json"
+      "includeFiles": "{testi-contratto.json,informativa-clienti.html,img/logo-documento.png}"
     }
   },
   "redirects": [

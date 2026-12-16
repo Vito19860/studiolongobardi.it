@@ -2,8 +2,13 @@
   "name": "studiolongobardi-it",
   "private": true,
   "version": "1.0.0",
-  "description": "Sito dello Studio Longobardi · www.studiolongobardi.it",
+  "description": "Sito dello Studio Longobardi \u00b7 www.studiolongobardi.it",
   "type": "module",
-  "engines": { "node": ">=18" },
-  "dependencies": { "nodemailer": "^6.9.16" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16",
+    "pdf-lib": "^1.17.1"
+  }
 }
