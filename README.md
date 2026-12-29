@@ -85,3 +85,15 @@ Il sito non è più una pagina unica con le sezioni `#...`: ogni servizio e ogni
 - **Sitemap**: `/sitemap.xml` è generata da `api/sitemap.js` (pagine + articoli pubblicati).
 - I vecchi indirizzi con `#` (`/#holding`, `/#articolo-holding`, `/#contatti`, …) portano alla pagina nuova.
 - I dati dello studio per Google (indirizzo, orari, telefono) sono in `DATI_STUDIO` in `strumenti/genera_pagine.py`.
+
+## Check-up fiscale a pagamento (www.studiolongobardi.it/check-up-fiscale)
+Venduto da **Renovatio S.r.l.** (97 € + IVA). Pagina: `check-up-fiscale.html`; condizioni: `condizioni-check-up.html`; PDF: `js/jspdf.umd.min.js`.
+Calcolo, ordini e pagamento stanno nella funzione Supabase `checkup` (tabella `checkup_ordini`). **Il suo codice non va messo qui: il repository è pubblico.**
+
+Una volta sola:
+1. Supabase → Edge Functions → Secrets: `STRIPE_SECRET_KEY` di Renovatio (prima `sk_test_…`, poi `sk_live_…`).
+2. Stripe → Sviluppatori → Webhook → endpoint `https://itdzcqudajjiwudmxvug.supabase.co/functions/v1/checkup`,
+   eventi `checkout.session.completed` e `checkout.session.async_payment_succeeded`. La chiave `whsec_…` va nel secret `STRIPE_WEBHOOK_SECRET`.
+3. Stripe → Impostazioni → Email ai clienti: attiva la ricevuta dei pagamenti riusciti (contiene il link al report).
+
+Gli ordini per le fatture: Supabase → Table Editor → `checkup_ordini` (stato `pagato`).
