@@ -96,4 +96,6 @@ Una volta sola:
    eventi `checkout.session.completed` e `checkout.session.async_payment_succeeded`. La chiave `whsec_…` va nel secret `STRIPE_WEBHOOK_SECRET`.
 3. Stripe → Impostazioni → Email ai clienti: attiva la ricevuta dei pagamenti riusciti (contiene il link al report).
 
+L’email con il link alla relazione parte da `api/relazione.js` (casella SMTP dello studio), una volta sola per ordine: colonna `email_il`.
+
 Gli ordini per le fatture: Supabase → Table Editor → `checkup_ordini` (stato `pagato`).
