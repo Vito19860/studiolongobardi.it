@@ -4,7 +4,7 @@
 import { notifica } from "./_notifica.js";
 import { body, clip, config, db, emailOk, soloPost } from "./_lib.js";
 
-const AREE = ["Simulatore di detassazione", "Pianificazione fiscale avanzata SRL", "Fiscale e contabilità", "Check-up fiscale", "Lavoro e paghe", "Controllo di gestione", "Consulenza holding", "Formazione", "Elevate", "Lavora con noi", "Altro"];
+const AREE = ["Simulatore di detassazione", "Pianificazione fiscale avanzata SRL", "Fiscale e contabilità", "Check-up fiscale", "Consulenza fiscale", "Lavoro e paghe", "Controllo di gestione", "Consulenza holding", "Formazione", "Elevate", "Lavora con noi", "Altro"];
 
 const SCELTE = {"forma": ["Ditta individuale", "Libero professionista", "Società di persone (snc, sas)", "SRL", "SpA o altra società", "Non ho ancora un'attività"], "fatturato": ["Fino a 250.000 €", "250.000 – 1 milione €", "1 – 5 milioni €", "Oltre 5 milioni €", "Preferisco non dirlo"], "dipendenti": ["Nessuno", "1 – 9", "10 – 49", "50 o più"], "urgenza": ["Entro un mese", "Entro 3 mesi", "Sto solo valutando"]};
 
