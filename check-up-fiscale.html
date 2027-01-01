@@ -35,13 +35,13 @@ input,select{font:16px Montserrat,sans-serif;width:100%;min-height:44px;padding:
 <div><div class="cal" id="cal0" role="img" aria-label="Calendario: quasi sei mesi su dodici vanno in tasse e contributi"></div><p class="key"><span><i style="background:var(--red)"></i>Tasse e contributi</span><span><i style="background:#fff"></i>Tuoi</span></p><p style="margin:0"><b>80.000 € di utile, 38.925 € di tasse e contributi.</b> Esempio: commerciante in ditta individuale, senza alcuna pianificazione fiscale.</p></div></div></section>
 <style>
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px 28px;margin:18px 0 40px}label{font-size:15px;font-weight:600;display:block}label small{display:block;font-weight:400;color:var(--mut);font-size:13px}label>input,label>select{margin-top:6px}
-.lev{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 28px}.lev .det{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}@media(max-width:600px){.lev{grid-template-columns:1fr}}
+.lev{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 28px}.lev>select{align-self:center;height:48px}.lev .rac{font-size:14px;color:var(--mut);margin:4px 0 0;max-width:60ch}.lev .det{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}@media(max-width:600px){.lev{grid-template-columns:1fr}}
 #err,#err2{color:#B3261E;font-weight:600}
 </style>
 <form id="f" class="band" novalidate><div class="in">
 <h2>La tua attività</h2><p>Valori annui, in euro.</p><div class="cols" id="cA"></div>
 <h2>Cosa usi già, cosa potresti usare</h2><p>Segna “Potrei” solo dove la situazione è reale: il risultato sarà più affidabile.</p><div id="cL" style="margin:18px 0 28px"></div>
-<p id="err" role="alert"></p><button id="calc">Mostrami quanto pago davvero</button></div></form>
+<div id="avvisi" aria-live="polite" hidden style="background:#fff;border:2px solid var(--or);border-radius:12px;padding:16px 20px;margin-bottom:20px"><b>Controlla questi valori</b><ul style="margin:6px 0 0;padding-left:20px"></ul></div><p id="err" role="alert"></p><button id="calc">Mostrami quanto pago davvero</button></div></form>
 </main>
 <section id="vOff" class="band navy" tabindex="-1" hidden><div class="in">
 <div id="no" hidden><h2 id="noT"></h2><p id="noP"></p><a class="btn" href="https://www.studiolongobardi.it" target="_blank" rel="noopener">Parla con lo Studio</a></div>
@@ -84,18 +84,39 @@ const eur=v=>{const a=String(Math.abs(Math.round(v))).replace(/\B(?=(\d{3})+(?!\
 const cal=(id,q)=>$(id).innerHTML=['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'].map((m,i)=>`<span style="--p:${Math.round(Math.min(1,Math.max(0,q*12-i))*100)}%">${m}</span>`).join('');
 cal('cal0',38925/80000);$('vai').onclick=()=>{$('f').scrollIntoView();$('forma').focus({preventScroll:true})};
 const sn=[['0','No'],['1','Sì']];
-const A=[['forma','Forma attuale','',[['ditta','Ditta individuale'],['sas','Sas'],['srl','Srl'],['srlt','Srl trasparente'],['forf','Regime forfettario']]],['fatturato','Fatturato'],['costi','Costi operativi','Esclusi collaboratori, tuoi compensi e tenuta della società'],['collaboratori','Costo dei collaboratori'],['collabIrapDed','Che collaboratori sono?','',[['1','Dipendenti a tempo indeterminato'],['0','Altri contratti']]],['commercianti','Gestione INPS','',[['1','Commercianti'],['0','Artigiani']]],['compenso','Compenso da amministratore','Quello attuale, o quello che ti serve se passi a Srl'],['distribuiti','Quanti utili vuoi prelevare?','Oltre al compenso, in caso di Srl',[['0','Nessuno: restano in azienda'],['50','Circa metà'],['100','Tutti']]],['quota','La tua quota (%)','Solo per Sas e Srl']];
+const A=[['forma','Forma attuale','',[['ditta','Ditta individuale'],['sas','Sas'],['srl','Srl'],['srlt','Srl trasparente'],['forf','Regime forfettario']]],['fatturato','Fatturato'],['costi','Costi operativi','Esclusi collaboratori, tuoi compensi e tenuta della società'],['collaboratori','Costo dei collaboratori'],['collabIrapDed','Che collaboratori sono?','',[['1','Dipendenti a tempo indeterminato'],['0','Altri contratti']]],['commercianti','Gestione INPS','',[['1','Commercianti'],['0','Artigiani']]],['compenso','Compenso da amministratore','Quello attuale, o quello che ti serve se passi a Srl. Senza, rimborsi, trasferte, buoni pasto e fringe benefit non vengono calcolati'],['distribuiti','Quanti utili vuoi prelevare?','Oltre al compenso, in caso di Srl',[['0','Nessuno: restano in azienda'],['50','Circa metà'],['100','Tutti']]],['quota','La tua quota (%)','Solo per Sas e Srl']];
 const L=[['km','Usi la tua auto per lavoro fuori comune?',[['km','Km l’anno'],['costoKm','€ al km, da tabelle ACI']]],['tras','Fai trasferte fuori comune?',[['giorniTrasferta','Giorni l’anno']]],['tfm','TFM: accantoni per la fine del mandato?',[['tfm','Importo annuo']]],['roy','Hai un marchio o un’opera tua che l’azienda usa?',[['royPerc','Royalty, % del fatturato'],['autore','Sei autore dell’opera? (per un marchio: no)',sn],['under35','Hai meno di 35 anni?',sn]]],['prev','Versi a un fondo pensione?',[['previdenza','Versamento annuo']]],['buoni','Buoni pasto per te?',[['buono','Valore al giorno']]],['fringe','Fringe benefit per te?',[['fringe','Importo annuo'],['figli','Figli a carico?',sn]]],['iper','Investi in beni agevolabili (iperammortamento)?',[['iperInv','Importo investito']]],['maxi','Hai nuove assunzioni stabili?',[['nuoviAssunti','Costo annuo, già incluso nei collaboratori']]],['gar','Garantisci personalmente debiti dell’azienda?',[['garanzia','Debito garantito'],['commGar','Commissione annua (%)']]]];
+const RAC={km:'inserisci solo km reali fuori comune e la tariffa ACI della tua auto. La società deduce il costo di auto fino a 17 cavalli fiscali, 20 se diesel.',
+tras:'conta solo i giorni che puoi documentare. In Italia l’indennità è esente fino a 46,48 € al giorno, meno se vitto o alloggio sono rimborsati a parte.',
+tfm:'di solito tra 3.000 e 15.000 € l’anno, in proporzione a compenso e fatturato. Va deliberato con data certa, prima che il mandato inizi.',
+roy:'per le opere, di solito dall’1 al 3% del fatturato. Serve una perizia che giustifichi la percentuale.',
+prev:'è deducibile fino a 5.300 € l’anno, sommando tutti i tuoi versamenti. Oltre questa cifra non risparmi altro.',
+buoni:'scegli quelli elettronici, esenti fino a 10 € al giorno. I cartacei si fermano a 4 €. Non usarli nei giorni in cui la trasferta copre già il pasto.',
+fringe:'resta entro 1.000 € l’anno, o 2.000 € con figli a carico. Se superi la soglia viene tassato tutto.',
+iper:'verifica che il bene sia agevolabile e invia la comunicazione al GSE prima di ordinarlo.',
+maxi:'vale solo se i dipendenti aumentano davvero. Sostituire chi è andato via non basta.',
+gar:'la commissione deve essere in linea con il mercato e concordata per iscritto prima.'};
 const campo=([id,l,h,o])=>`<label>${l}${h?`<small>${h}</small>`:''}${o?`<select id="${id}">${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`:`<input id="${id}" type="number" min="0" step="any" inputmode="decimal">`}</label>`;
 $('cA').innerHTML=A.map(campo).join('');
-$('cL').innerHTML=L.map(([k,q,c])=>`<div class="lev"><label for="s_${k}">${q}</label><select id="s_${k}"><option value="no">No, non fa per me</option><option value="potrei">Potrei usarla</option><option value="gia">La uso già</option></select><div class="det" id="d_${k}">${c.map(x=>campo([x[0],x[1],'',x[2]])).join('')}</div></div>`).join('');
+$('cL').innerHTML=L.map(([k,q,c])=>`<div class="lev"><div><label for="s_${k}">${q}</label><p class="rac"><b>Consiglio:</b> ${RAC[k]}</p></div><select id="s_${k}"><option value="no">No, non fa per me</option><option value="potrei">Potrei usarla</option><option value="gia">La uso già</option></select><div class="det" id="d_${k}">${c.map(x=>campo([x[0],x[1],'',x[2]])).join('')}</div></div>`).join('');
 const campi=[...$('f').querySelectorAll('input,select')],dati=()=>Object.fromEntries(campi.map(e=>[e.id,e.value]));
 const metti=o=>{for(const k in o){const e=$(k);if(e&&campi.includes(e))e.value=o[k]}};
 const vedi=()=>{L.forEach(([k])=>$('d_'+k).hidden=$('s_'+k).value==='no');$('quota').parentElement.hidden=!/^s/.test($('forma').value)};
 metti({quota:100,compenso:24000,costoKm:.6,commGar:1.5,buono:10});
 const CH='checkup-bozza';try{metti(JSON.parse(sessionStorage.getItem(CH))||{})}catch{}
-vedi();$('lp').href=CONFIG.privacy;$('lt').href=CONFIG.termini;
-$('f').addEventListener('input',()=>{vedi();$('vOff').hidden=true;try{sessionStorage.setItem(CH,JSON.stringify(dati()))}catch{}});
+const avvisa=()=>{const v=i=>+$(i).value||0,on=k=>$('s_'+k).value!=='no',w=[],c=v('compenso');
+  if($('forma').value!=='forf'){
+  if(!c&&['km','tras','buoni','fringe'].some(on))w.push('Manca il compenso da amministratore: rimborsi, trasferte, buoni pasto e fringe benefit valgono zero nel calcolo.');
+  if(on('tfm')&&v('tfm')>0){if(!c)w.push('Il TFM senza un compenso da amministratore è difficile da giustificare.');else if(v('tfm')>c)w.push('Il TFM supera il compenso da amministratore: rischia di non essere considerato proporzionato.');
+    if(v('tfm')>15000)w.push('Il TFM supera i 15.000 € l’anno che consigliamo di solito.')}
+  if(on('roy')&&v('royPerc')>3)w.push('La royalty supera il 3% del fatturato: serve una perizia particolarmente solida.');
+  if(on('prev')&&v('previdenza')>5300)w.push('Fondo pensione: il calcolo considera al massimo 5.300 €.');
+  if(on('buoni')&&v('buono')>10)w.push('Buoni pasto: il calcolo considera al massimo 10 € al giorno.');
+  if(on('fringe')&&v('fringe')>($('figli').value==='1'?2000:1000))w.push('Il fringe benefit supera la soglia: viene tassato tutto.');
+  if(on('maxi')&&v('nuoviAssunti')>v('collaboratori'))w.push('Il costo dei nuovi assunti deve essere compreso nel costo dei collaboratori.')}
+  $('avvisi').hidden=!w.length;$('avvisi').querySelector('ul').innerHTML=w.map(t=>`<li>${t}</li>`).join('')};
+vedi();avvisa();$('lp').href=CONFIG.privacy;$('lt').href=CONFIG.termini;
+$('f').addEventListener('input',()=>{vedi();avvisa();$('vOff').hidden=true;try{sessionStorage.setItem(CH,JSON.stringify(dati()))}catch{}});
 const mostra=v=>{for(const i of['vForm','vOff','vRep','vAtt'])$(i).hidden=!v.includes(i)};
 async function api(b){
   const r=await fetch(CONFIG.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw Error(j.errore);return r.status===202?null:j}
@@ -121,7 +142,7 @@ function report(tutto){
   $('rPri').innerHTML=r.priorita.map((x,i)=>riga(`${i+1}. ${x.fare}`,x.valore>0?eur(x.valore):'')).join('');
   $('rGui').innerHTML=(r.guide||[]).map(g=>`<details open><summary>${esc(g.titolo)}</summary><ol>${g.passi.map(x=>`<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join('')}</ol><p><b>Documenti da conservare:</b> ${esc(g.doc)}.</p><p><b>Errore da evitare:</b> ${esc(g.errore)}</p></details>`).join('')||'<p>Con i dati inseriti non ci sono nuove azioni da applicare.</p>';
   $('rCam').hidden=!r.cambio;$('rCal').innerHTML=(r.calendario||[]).map(x=>`<div style="border-top:4px solid var(--or);padding-top:12px"><h3 style="margin:0 0 6px;font-size:18px">${esc(x.quando)}</h3><ul style="margin:0;padding-left:20px">${x.cose.map(t=>`<li style="padding:4px 0">${esc(t)}</li>`).join('')}</ul></div>`).join('');
-  $('rLev').innerHTML=r.leve.map(x=>riga(x.nome,x.conviene?eur(x.valore):'Non conviene',(x.stato==='gia'?'Già in uso. ':'')+'Serve: '+x.serve)).join('')||'<p>Non hai indicato leve.</p>';
+  $('rLev').innerHTML=r.leve.map(x=>riga(x.nome,x.conviene?eur(x.valore):x.nota||'Non conviene',(x.stato==='gia'?'Già in uso. ':'')+'Serve: '+x.serve)).join('')||'<p>Non hai indicato leve.</p>';
   $('rDat').innerHTML=r.dati.map(x=>riga(x[0],typeof x[1]==='number'?eur(x[1]):x[1])).join('');$('rAn').textContent=r.anno;
   mostra(['vRep']);scrollTo(0,0);$('vRep').focus({preventScroll:true})}
 
@@ -144,7 +165,7 @@ function creaPdf(J,{azienda,data,report:r},solo){
     g.passi.forEach((p,i)=>{posto(12);const y0=y;scrivi(p[0],{b:1,x:X+8,w:W-8,dopo:0});d.setFont('helvetica','bold').setFontSize(10.5).text(`${i+1}.`,X,y0+4.94>y?y:y0+4.94);scrivi(p[1],{x:X+8,w:W-8,dopo:2})});
     scrivi('Documenti da conservare: '+g.doc+'.',{s:9.5,c:GR,dopo:1});scrivi('Errore da evitare: '+g.errore,{s:9.5,c:GR,dopo:4})})}
   if(r.calendario?.length){posto(60);tit('Il tuo 2027, da gennaio a dicembre');if(r.cambio)scrivi($('rCam').textContent,{c:GR});r.calendario.forEach(q=>{posto(12+q.cose.length*7);y+=2;scrivi(q.quando,{s:12,b:1});q.cose.forEach(t=>scrivi('• '+t,{x:X+4,w:W-4,dopo:1.5}))})}
-  if(!solo){tit('Le leve, una per una');scrivi('Valore calcolato togliendo una leva alla volta: gli importi non si sommano.',{c:GR});r.leve.forEach(x=>voce(x.nome,x.conviene?eur(x.valore):'Non conviene',(x.stato==='gia'?'Già in uso. ':'')+'Serve: '+x.serve));
+  if(!solo){tit('Le leve, una per una');scrivi('Valore calcolato togliendo una leva alla volta: gli importi non si sommano.',{c:GR});r.leve.forEach(x=>voce(x.nome,x.conviene?eur(x.valore):x.nota||'Non conviene',(x.stato==='gia'?'Già in uso. ':'')+'Serve: '+x.serve));
     tit('I dati che hai inserito');r.dati.forEach(x=>voce(x[0],typeof x[1]==='number'?eur(x[1]):x[1]))}
   posto(60);tit('Avvertenza');if(solo&&r.impostaRinviata>0)scrivi($('rRin').textContent);scrivi($('avv').textContent.replace(/\s+/g,' '),{s:9.5,c:GR});
   const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i).setFont('helvetica','normal').setFontSize(8.5).setTextColor(...GR).text(`Studio Longobardi · studiolongobardi.it`,X,290).text(`${i} / ${n}`,X+W,290,{align:'right'})}
