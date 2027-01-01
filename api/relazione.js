@@ -3,7 +3,7 @@
 // e l'invio avviene una volta sola (colonna email_il), quindi non serve una chiave.
 
 import { body, config, headers, soloPost } from "./_lib.js";
-import { casellaStudio, corpoEmail, escHtml, inviaEmail } from "./_email.js";
+import { casellaStudio, corpoEmail, escHtml, inviaEmail, ultimoErrore } from "./_email.js";
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
@@ -32,7 +32,7 @@ export default async function handler(req, res) {
         "Relazione venduta da Renovatio S.r.l. · P.IVA 10834871211",
       ], { url: link, testo: "Apri la tua relazione" }),
     });
-    if (!ok) { await aggiorna("", { email_il: null }); return res.status(502).json({ error: "invio" }); }
+    if (!ok) { await aggiorna("", { email_il: null }); return res.status(502).json({ error: "invio", motivo: ultimoErrore }); }
     return res.status(200).json({ inviata: true });
   } catch (e) {
     console.error("relazione", e.message || e);

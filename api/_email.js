@@ -7,6 +7,9 @@ export const casellaStudio = () => (process.env.SMTP_USER || "").trim();
 export const AMMINISTRAZIONE = ["valeria@studiolongobardi.it", "maria@studiolongobardi.it"];
 export const copieStudio = () => [casellaStudio(), ...AMMINISTRAZIONE].filter(Boolean);
 
+// motivo dell'ultimo rifiuto, senza indirizzi: serve solo alla diagnostica
+export let ultimoErrore = "";
+
 export async function inviaEmail({ to, bcc, subject, html, text, replyTo, attachments }) {
   const user = casellaStudio();
   const pass = process.env.SMTP_PASS || "";
@@ -24,6 +27,7 @@ export async function inviaEmail({ to, bcc, subject, html, text, replyTo, attach
     });
     return true;
   } catch (e) {
+    ultimoErrore = `${e.code || ""} ${e.responseCode || ""} ${e.response || e.message || ""}`.replace(/\S+@\S+/g, "[email]").slice(0, 200);
     console.error("SMTP", e.code || "", (e.message || String(e)).slice(0, 300));
     return false;
   }
